@@ -1,0 +1,51 @@
+.team-editor .segmented { align-self: flex-start; margin: 0; }
+.team-editor .segmented button:disabled:not(.is-active) { color: var(--text-faint); cursor: default; }
+.team-editor .task-card-person { color: var(--ink); font-size: 14px; overflow-wrap: anywhere; }
+.team-editor .picker-list { position: static; max-height: min(216px, 30dvh); margin: 0; box-shadow: inset 0 0 0 1px var(--line); }
+.team-editor .team-hint { font-size: 13px; line-height: 1.55; }
+.team-editor .picker-chip-remove { flex-shrink: 0; }
+.team-editor .picker-chip { flex-wrap: wrap; border-radius: 16px; }
+.team-editor .picker-option { overflow-wrap: anywhere; }
+.team-editor .picker-input, .team-editor .input { font-size: 16px; }
+.team-editor .team-label, .team-editor .team-name { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; }
+.team-editor .team-label { justify-content: space-between; font-size: 12px; }
+.team-editor .team-list {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  max-height: min(260px, 31dvh);
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.team-editor .team-row {
+  display: flex;
+  gap: 12px;
+  padding: 8px 10px;
+  align-items: center;
+  min-height: 48px;
+  line-height: 1.35;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.team-editor .replace-list { max-height: min(295px, 36dvh); }
+.team-editor .team-row + .team-row { margin-top: 2px; }
+.team-editor .team-row:hover { background: var(--surface-2); }
+.team-editor .team-row:has(:checked) { background: #fff8e5; }
+.team-editor .team-row input { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--graphite); }
+.team-editor .team-row-copy { display: grid; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
+.team-editor .team-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+.team-editor .picker-job { font-size: 12px; }
+@media (max-width: 600px) {
+  .team-editor .segmented { display: flex; width: 100%; }
+  .team-editor .segmented button { flex: 1; padding: 0 6px; min-width: 0; }
+  .team-editor.form { gap: 12px; }
+  .team-editor .team-row { padding: 8px; gap: 9px; }
+  .team-editor .team-hint { font-size: 12px; }
+  .team-editor .task-card-person { font-size: 13px; }
+  .team-editor .field { gap: 5px; }
+}
+@media (max-height: 740px) {
+  .team-editor .team-list { max-height: 24dvh; }
+  .team-editor .replace-list { max-height: 30dvh; }
+  .team-editor.form { gap: 9px; }
+}

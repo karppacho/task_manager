@@ -1,0 +1,59 @@
+/* Keep the selection target above the title button's stretched hit area. */
+.task-selector { position: relative; z-index: 1; align-self: center; width: 44px; height: 44px; display: grid; place-items: center; margin: -11px; cursor: pointer; }
+.task-selector input { appearance: none; width: 23px; height: 23px; border: 1.5px solid #969ba2; border-radius: 50%; display: grid; place-items: center; margin: 0; background: white; cursor: pointer; }
+.task-selector input:checked { background: var(--signal, #ffbf00); border-color: #bd8800; }
+.task-selector input:checked::after { content: '✓'; color: #17181b; font-size: 16px; font-weight: 700; line-height: 1; }
+.task-selector input:focus-visible { outline: 3px solid #6387d2; outline-offset: 3px; }
+.task-selector input:disabled { cursor: wait; }
+@container list (max-width: 859px) {
+  .list-row .task-selector { grid-row: 1 / span 2; }
+}
+.list-row.is-bulk-selected, .list-row.is-bulk-selected:hover { background: #fff8df; }
+.bulk-task-bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 14px 18px; border: 1px solid #ecdca8; border-radius: 16px; background: #fff9e9; margin: 0 0 18px; }
+.bulk-task-count { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+.bulk-task-count strong { font-size: 13px; white-space: nowrap; }
+.bulk-task-count .link-button { font-size: 12px; }
+.bulk-task-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.bulk-task-reasons { flex-basis: 100%; font-size: 12px; color: #8d3a26; margin: 0; }
+.bulk-task-reasons p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.bulk-task-outcomes { background: white; border: 1px solid var(--line, #e7e8eb); border-radius: 16px; padding: 18px; margin: 0 0 20px; }
+.bulk-task-outcomes h2 { font-size: 16px; margin: 0 0 10px; }
+.bulk-task-outcome { padding: 10px 0; border-top: 1px solid var(--line, #e7e8eb); font-size: 12px; overflow-wrap: anywhere; }
+.bulk-task-outcome strong { display: block; font-size: 13px; }
+.bulk-task-outcome p { margin: 4px 0 0; }
+.bulk-task-outcome.is-success p { color: #23664b; }
+.bulk-task-outcome.is-failure p { color: #a42c36; }
+.bulk-task-outcome.is-unknown p { color: #815c12; }
+.bulk-task-form { gap: 16px; }
+.bulk-task-form > p { margin: 0; }
+.bulk-task-entry { padding-top: 16px; border-top: 1px solid var(--line, #e7e8eb); min-width: 0; }
+.bulk-task-entry h3 { font-size: 14px; margin: 0 0 12px; overflow-wrap: anywhere; }
+.bulk-task-entry .field-hint { margin: 6px 0 12px; }
+.bulk-task-route { padding: 10px 12px; background: #f7f3e6; border-radius: 10px; color: #6e581f; font-size: 12px; }
+.bulk-task-documents > strong { display: block; margin: 15px 0 8px; font-size: 12px; }
+.bulk-task-documents .attachments { margin-bottom: 10px; }
+.bulk-task-file-picker { position: relative; display: inline-flex; max-width: 100%; }
+.bulk-task-file-picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.bulk-task-file-picker:focus-within { outline: 3px solid #6387d2; outline-offset: 3px; border-radius: 22px; }
+.bulk-task-file { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; background: #f5f6f7; border-radius: 10px; margin-top: 10px; font-size: 12px; }
+.bulk-task-file > span { overflow-wrap: anywhere; min-width: 0; }
+.bulk-task-file button { flex-shrink: 0; }
+@media (max-width: 640px) {
+  .bulk-task-selection-space { height: 0; }
+  .main:has(.bulk-task-bar) { padding-bottom: 230px; }
+  .bulk-task-bar { position: fixed; z-index: 25; left: 0; right: 0; bottom: 0; margin: 0; border-radius: 18px 18px 0 0; border-bottom: 0; padding: 14px 16px max(14px, env(safe-area-inset-bottom)); box-shadow: 0 -8px 25px #0000000c; max-height: 45dvh; overflow-y: auto; }
+  .bulk-task-count { justify-content: space-between; flex-basis: 100%; }
+  .bulk-task-buttons { width: 100%; }
+  .bulk-task-buttons button { flex: 1 1 180px; min-height: 44px; }
+  .bulk-task-file-picker .btn { min-height: 44px; }
+  .bulk-task-form .textarea { font-size: 16px; }
+  .bulk-task-reasons { font-size: 11px; }
+  .bulk-task-form > .form-actions { flex-direction: column-reverse; }
+}
+
+.bulk-task-buttons > .btn { justify-content: center; text-align: center; white-space: normal; }
+@media (max-width: 640px) {
+  .bulk-task-buttons { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+  .bulk-task-buttons > .btn-primary, .bulk-task-buttons > .btn:only-child { order: -1; grid-column: 1 / -1; }
+  .bulk-task-buttons > .btn { min-width: 0; padding-inline: 7px; }
+}

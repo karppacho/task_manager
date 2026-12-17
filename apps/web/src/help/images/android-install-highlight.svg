@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200">
+  <rect width="600" height="200" rx="22" fill="#f3f4f6"/>
+  <g stroke="#202124" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M37 87h34m-34 13h34m-34 13h34"/>
+    <path d="M98 100h34m-11-11 11 11-11 11" stroke="#9ca3af"/>
+    <rect x="159" y="52" width="416" height="96" rx="18" stroke="#ffb700" stroke-width="6" fill="white"/>
+    <path d="M206 78v28m-11-11 11 11 11-11m-26 16v9h30v-9"/>
+  </g>
+  <text x="242" y="109" font-family="Arial,sans-serif" font-size="25" fill="#202124">Установить приложение</text>
+</svg>

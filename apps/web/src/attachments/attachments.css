@@ -1,0 +1,243 @@
+/* Task files (Attachments.tsx). Colours and type come from the tokens in styles.css. */
+
+.att {
+  position: relative;
+  border-radius: 14px;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.att.is-dragging {
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 2px var(--signal);
+}
+
+.att-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.att-head h3 {
+  margin: 0;
+}
+
+/* Opened by a link to the files: «Прикрепить» is where to tap. */
+.att-head .att-pointed {
+  box-shadow: 0 0 0 3px var(--signal);
+  animation: att-point 1s ease-in-out 3;
+}
+
+@keyframes att-point {
+  50% {
+    box-shadow: 0 0 0 6px rgb(255 183 0 / 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-head .att-pointed {
+    animation: none;
+  }
+}
+
+.att-drop {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.att.is-dragging .att-drop {
+  border-color: var(--signal);
+  color: var(--ink);
+}
+
+.att-list,
+.att-uploads {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.att-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.att-thumb {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.att-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.att-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 3px 5px;
+  border-radius: 6px;
+  background: var(--underlay);
+  color: var(--ink);
+}
+
+.att-badge-pdf {
+  background: #f4cfcb;
+  color: var(--danger);
+}
+
+.att-badge-img,
+.att-badge-doc {
+  background: var(--tone-blue-bg);
+  color: var(--tone-blue-ink);
+}
+
+.att-badge-xls {
+  background: var(--tone-green-bg);
+  color: var(--tone-green-ink);
+}
+
+.att-badge-zip {
+  background: var(--tone-sand-bg);
+  color: var(--tone-sand-ink);
+}
+
+.att-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.att-name {
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+a.att-name:hover {
+  text-decoration: underline;
+}
+
+.att-meta {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.att-download-hint {
+  margin: 2px 0 0;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.att-icon-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.att-icon-button:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--danger);
+}
+
+.att-icon-button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.att-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.att-upload.is-failed {
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.att-upload-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.att-upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.att-progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--underlay);
+  appearance: none;
+}
+
+.att-progress::-webkit-progress-bar {
+  background: var(--underlay);
+}
+
+.att-progress::-webkit-progress-value {
+  background: var(--signal);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.att-progress::-moz-progress-bar {
+  background: var(--signal);
+  border-radius: 999px;
+}
+
+.att-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+@media (max-width: 520px) {
+  .att-drop {
+    display: none;
+  }
+}

@@ -1,0 +1,73 @@
+.own-settings { width: 100%; min-width: 0; }
+.own-settings-top { padding-bottom: 14px; }
+.own-settings-heading {
+  margin: 0 0 16px;
+  color: var(--ink);
+  font: 400 30px/1.18 var(--font-display);
+  letter-spacing: -.03em;
+}
+.own-settings-nav {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px;
+  max-width: 100%;
+  border-radius: 32px;
+  background: var(--surface);
+}
+.own-settings-nav button {
+  min-width: 0;
+  min-height: 36px;
+  border: 0;
+  border-radius: 30px;
+  padding: 6px 17px;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.own-settings-nav button:hover { background: var(--surface-2); }
+.own-settings-nav button.is-active { background: var(--graphite); color: var(--surface); }
+.own-settings-content { min-width: 0; padding-bottom: 16px; }
+.own-settings-content:not([data-settings-group="profile"]) > * { width: 100%; min-width: 0; margin-block: 0 16px; }
+.own-settings-content > :last-child { margin-bottom: 0; }
+.own-settings-panel { padding: 20px; display: grid; gap: 12px; min-width: 0; }
+.own-settings-panel h2 { margin: 0; font-size: 20px; font-weight: 500; color: var(--ink); }
+.own-settings-panel > p { margin: 0; color: var(--text); font-size: 13px; line-height: 1.55; }
+.own-settings-panel > .panel-section:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+.own-settings-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.own-settings .btn { justify-content: center; text-align: center; }
+.own-settings-telegram h2 { margin: 0; font-size: 20px; }
+.own-settings-telegram-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.own-settings-telegram-status { font-size: 12px; color: var(--text); background: var(--surface-2); padding: 5px 10px; border-radius: 999px; }
+.own-settings-telegram p { margin: 0; }
+@media (min-width: 901px) and (min-height: 521px) {
+  .own-settings-top { position: sticky; top: 0; z-index: 5; margin-top: -8px; padding-top: 8px; background: var(--bg); }
+  .own-settings-content :is(.card, :focus-visible) { scroll-margin-block: 135px 12px; }
+}
+@media (min-width: 1100px) {
+  .own-settings-content:is([data-settings-group="notifications"], [data-settings-group="security"]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .own-settings-content:is([data-settings-group="notifications"], [data-settings-group="security"]) > * { max-width: none; margin: 0; }
+  .own-settings-content:is([data-settings-group="notifications"], [data-settings-group="security"]) > :nth-child(n + 3) { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .own-settings-top { padding-bottom: 12px; }
+  .own-settings-heading { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .own-settings-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; border-radius: 24px; }
+  .own-settings-nav button { min-height: 38px; padding-inline: 6px; font-size: 13px; }
+  .own-settings-panel { padding: 14px; }
+}
+
+@media (max-width: 560px) {
+  .own-settings-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 20px; }
+  .own-settings-panel h2 { font-size: 18px; }
+  .own-settings-actions { flex-direction: column; }
+}

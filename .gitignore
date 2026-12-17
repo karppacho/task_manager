@@ -1,0 +1,59 @@
+node_modules/
+dist/
+# Uploaded task files in local storage mode
+apps/server/storage/
+# Server log in production mode (apps/server/src/main.ts)
+apps/server/logs/
+.env
+.env.*
+!.env.example
+
+/logo.svg
+apps/web/public/brand/
+
+*.pdf
+# Database backups (pg_dump): password hashes and 2FA secrets, never in git
+backups/
+
+# Private deployment credentials, migration archives and database snapshots.
+/deploy/private/
+
+# Local agent instructions, handoff, plans and audit working materials.
+# Keep them on this machine; do not include them in ordinary git add.
+# Existing tracked documentation is unaffected by these rules.
+/AGENTS.md
+/docs/handoff/
+/docs/plans/
+/docs/audit/
+
+# Machine-specific agent configuration and caches
+/.serena/
+/.claude/settings.local.json
+/.claude/worktrees/
+
+# Operating system metadata
+[Dd]esktop.ini
+Thumbs.db
+.DS_Store
+
+# Local secrets, dumps, logs and QA evidence
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.dump
+*.backup
+*.bak
+*.sqlite*
+*.log
+*.tar.gz
+*.sql.gz
+*.zip
+*.har
+.npmrc
+.ssh/
+.aws/
+.tmp/
+__pycache__/

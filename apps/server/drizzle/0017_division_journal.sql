@@ -1,0 +1,2 @@
+ALTER TABLE "admin_journal" DROP CONSTRAINT "admin_journal_target_kind";--> statement-breakpoint
+ALTER TABLE "admin_journal" ADD CONSTRAINT "admin_journal_target_kind" CHECK (target_kind IN ('user', 'unit', 'office', 'division', 'chat', 'system'));

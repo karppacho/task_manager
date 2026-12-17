@@ -1,0 +1,461 @@
+/* Task list and task card additions (search, filters, «Мои задачи», acceptance). Tokens from styles.css. Owned by stage 1T. */
+
+/* Acceptance marks on cards and rows */
+
+.tag-waiting {
+  background: var(--tone-sand-bg);
+  color: var(--tone-sand-ink);
+}
+
+.tag-declined {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Names inside a card or row sit above the stretched title button so they stay clickable. */
+.task-card .person-link,
+.list-row .person-link {
+  position: relative;
+  z-index: 1;
+}
+
+/* Task list and Review rows share avatar/name pairs in one owner cell. */
+.list-row .list-row-facts > .list-row-owner {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.list-row .list-row-owner > :is(.avatar, .person-badges) {
+  grid-column: 1;
+  justify-self: center;
+}
+
+.list-row .list-row-owner > .person-badges {
+  display: inline-flex;
+  flex-flow: column nowrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.list-row .list-row-owner > .list-row-owner-name {
+  grid-column: 2;
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  text-align: start;
+}
+
+@container list (max-width: 859px) {
+  .list-row .list-row-facts {
+    row-gap: 8px;
+  }
+
+  .list-row .list-row-facts > .list-row-owner {
+    order: 1;
+    flex: 1 1 100%;
+  }
+
+  .list-row .list-row-facts > :not(:first-child)::before {
+    content: none;
+  }
+
+  .list-row .list-row-owner .avatar {
+    display: inline-grid;
+    place-items: center;
+  }
+}
+
+/* Filter and sort panel: a grid on a wide screen, one column on a phone */
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px 16px;
+  align-items: end;
+  margin-top: 12px;
+  padding: 16px;
+}
+
+.filters-actions {
+  display: flex;
+  align-items: center;
+}
+
+/* «Закрыта с … по …»: two dates and a clear button in one row; two columns wide on a wide panel. */
+.closed-period {
+  grid-column: span 2;
+  /* A fieldset for the shared label; without the browser's frame. */
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.closed-period legend {
+  padding: 0;
+}
+
+.closed-period-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.closed-period-part {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-faint);
+}
+
+.closed-period-part .input {
+  min-width: 0;
+  font-size: 16px;
+}
+
+.closed-period-clear {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* The chips of the tasks toolbar: on a wide screen they flow in the toolbar as before, the wrapper only matters on a phone. */
+.toolbar-chips {
+  display: contents;
+}
+
+/* The place of the search of «Отделы» in the header (PlacesTab draws the field into it): the field is a part of the header's row
+   itself, as the search of the board is, and takes the whole row on a phone the same way. */
+.search-slot {
+  display: contents;
+}
+
+@media (min-width: 641px) and (max-width: 1300px) {
+  .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .closed-period {
+    grid-column: auto;
+  }
+
+  /* 375px is too narrow for two dates side by side: one under the other, the label on the left. */
+  .closed-period-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .closed-period-part span {
+    width: 20px;
+  }
+
+  .closed-period-part .input {
+    flex: 1;
+  }
+
+  .closed-period-clear {
+    width: 100%;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .filters-actions .btn {
+    width: 100%;
+  }
+
+  /*
+   * The view switch and «Фильтры» on the first line, the chips on the second, one line that scrolls sideways.
+   * Every selector carries .tasks-toolbar: styles.css comes after this file in the bundle (main.tsx imports it after App),
+   * so a rule that only repeats one of its selectors loses to it.
+   */
+  .tasks-toolbar .segmented {
+    margin-right: 0;
+  }
+
+  /* Three views («Отделы | Канбан | Список») and «Фильтры 2» still share the line from 360 px (214 + 8 + 110 of 336 px): both are
+     a little narrower here, as in .pulse-bar. At 320 px «Фильтры» go to a line of their own above the chips. */
+  .tasks-toolbar .segmented button {
+    padding-inline: 8px;
+  }
+
+  .tasks-toolbar .toolbar-filters {
+    margin-left: auto;
+    padding-inline: 14px;
+  }
+
+  .tasks-toolbar .toolbar-chips {
+    order: 1;
+    display: flex;
+    flex: 1 0 100%;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tasks-toolbar .toolbar-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tasks-toolbar .toolbar-chips > * {
+    flex: 0 0 auto;
+  }
+
+}
+
+/* The responsible declined the task: a banner on top of the panel */
+
+.decline-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fbeceb;
+  box-shadow: inset 0 0 0 1px rgba(179, 38, 30, 0.25);
+}
+
+.decline-banner p {
+  margin: 0;
+}
+
+.decline-banner-title {
+  color: var(--danger);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* People picker: combobox with chips (multi) and a list that drops under the field. */
+.picker {
+  position: relative;
+}
+
+.picker-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 5px 10px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: text;
+}
+
+.picker-box:focus-within {
+  background: #fffbea;
+  box-shadow: inset 0 0 0 1px var(--signal);
+}
+
+.picker-input {
+  flex: 1 1 120px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+.picker-input:focus {
+  outline: none;
+}
+
+.picker-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px 4px 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.picker-chip-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.picker-chip-remove:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.picker-list {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 4px 0 0;
+  padding: 4px;
+  list-style: none;
+  max-height: 352px; /* about 8 rows */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card), 0 0 0 1px var(--line);
+}
+
+.picker-option {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.picker-option.is-active {
+  background: var(--surface-2);
+}
+
+.picker-option[aria-selected='true'] .picker-name {
+  font-weight: 600;
+}
+
+.picker-name {
+  color: var(--ink);
+}
+
+.picker-job {
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+.picker-empty {
+  padding: 12px;
+  color: var(--text-faint);
+}
+
+.draft-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .picker-list {
+    max-height: min(352px, 45vh);
+  }
+}
+
+/* Found only through the task chat; «Напомнить» row in the task panel */
+
+.tag-chat {
+  background: var(--tone-sand-bg);
+  color: var(--tone-sand-ink);
+}
+
+.ping-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+/* «Горит» requests: the card block and the ask note under a form. */
+.hot-request p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.hot-ask .input {
+  font-size: 16px;
+}
+
+@media (max-width: 520px) {
+  .hot-request .form-actions .btn,
+  .hot-ask .form-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+/* «Показать ещё» and the notes of the finished tasks of the list and of the board («Долг» 16) */
+
+.list-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+}
+
+.list-more .error-note,
+.board-more .error-note {
+  align-self: stretch;
+}
+
+.list-finished-empty {
+  margin: 0;
+  padding: 20px 24px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.board-more {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.board-note {
+  margin: -4px 0 0;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .list-more {
+    padding: 14px 16px;
+  }
+  .list-finished-empty {
+    padding: 16px;
+  }
+}
+/* The task card keeps its existing head, sheet and button styles. */
+.task-menu { position: relative; flex: none; }
+.task-menu > summary { display: grid; place-items: center; list-style: none; cursor: pointer; }
+.task-menu > summary::-webkit-details-marker { display: none; }
+.task-menu-items { position: absolute; right: 0; top: 42px; z-index: 3; width: max-content; max-width: 260px; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #e2e3e5); border-radius: 14px; box-shadow: 0 8px 24px #0002; }
+.task-menu-items button { padding: 12px; border: 0; background: transparent; color: #b3261e; text-align: left; font: inherit; cursor: pointer; }
+.removal-title { overflow-wrap: anywhere; font-weight: 600; }
+.removal-composition { padding-left: 20px; max-height: 35vh; overflow: auto; }
+.removal-composition li { margin: 10px 0; overflow-wrap: anywhere; }
+.removal-composition small { display: block; margin-top: 3px; }
+.panel .btn.btn-danger { background: #b3261e; color: #fff; border-color: #b3261e; }
+.panel .btn.btn-danger:hover:not(:disabled) { background: #8f1e18; }

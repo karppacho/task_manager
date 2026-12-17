@@ -1,0 +1,41 @@
+.offices.employee-page { gap: 0; }
+.employee-back { align-self: flex-start; border: 0; padding: 6px 0; background: none; font: inherit; color: var(--text); cursor: pointer; }
+.employee-back:hover { color: var(--ink); }
+.employee-route { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 16px; }
+.employee-route .marker { color: var(--ink); font: 400 30px/1.18 var(--font-display); letter-spacing: -.03em; }
+@media (max-width: 900px) { .employee-route .marker { display: none; } }
+.employee-page .employee-tabs { margin: 0 0 12px; }
+.employee-tabs .segmented { margin: 0; }
+.employee-task-filters { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(215px, 1fr); gap: 10px; max-width: 820px; margin: 14px 0 20px; }
+.employee-task-filters .search { min-width: 0; }
+.employee-page .list-empty .link-button { display: block; margin: 10px auto 0; }
+.employee-page .office-chip-count { font-size: 13px; }
+.offices.employee-page .employee-states { gap: 8px; }
+@container office-tasks (min-width: 880px) {
+  .employee-page .office-tasks-head, .employee-page .office-task {
+    grid-template-columns: minmax(0, 1fr) clamp(155px, 17cqi, 214px) 140px 90px 130px;
+    column-gap: 12px;
+  }
+}
+.employee-group + .employee-group { margin-top: 24px; }
+.employee-group-title { display: flex; gap: 10px; align-items: baseline; margin: 0 0 12px; color: var(--ink); font-size: 17px; font-weight: 500; }
+.employee-group-count { color: var(--text-faint); font: 400 13px/1 var(--font-mono); }
+.employee-group .list-empty { margin: 0; padding: 20px 24px; color: var(--text); font-size: 14px; }
+.employee-page .tag.task-card-shared { background: #f0eafb; color: #684299; }
+.employee-profile-card { width: 100%; min-width: 0; }
+.employee-page .task-title .task-open { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; text-align: left; }
+.employee-load-note { padding: 20px 24px; }
+.employee-unavailable { margin-bottom: 16px; color: var(--text); font-size: 13px; }
+@media (max-width: 900px) {
+  .employee-route { margin-bottom: 8px; }
+  .employee-tabs .segmented { display: flex; width: 100%; }
+  .employee-tabs .segmented button { flex: 1; }
+}
+@media (max-width: 640px) {
+  .offices.employee-page .employee-states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .offices.employee-page .employee-states .chip { width: 100%; justify-content: center; padding-inline: 10px; min-width: 0; }
+  .employee-task-filters { grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; }
+  .offices.employee-page .employee-states .chip { font-size: 13px; height: 40px; gap: 6px; }
+  .employee-group-title { font-size: 16px; }
+  .employee-group + .employee-group { margin-top: 22px; }
+}

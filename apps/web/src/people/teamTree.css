@@ -1,0 +1,162 @@
+.team-tree-page { --tree-card-width: 210px; width: 100%; min-width: 0; max-width: 1320px; margin: 0 auto; }
+.team-tree-page .team-head { margin: 0 0 10px; }
+.team-tree-page .team-head h1 { font-size: 24px; }
+.team-tree-page .team-toolbar {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.team-tree-page .team-toolbar .team-search { flex: 1 1 158px; min-width: 0; }
+.team-toolbar .tree-actions, .team-sheet-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.team-toolbar .tree-actions .chip, .team-sheet-controls .chip, .team-tree-page .team-filter-button {
+  min-height: 42px;
+  padding-inline: 12px;
+  justify-content: center;
+}
+.team-tree-page .team-filter-button { display: none; }
+.team-status-select { position: relative; display: block; min-width: 0; }
+.team-status-select select {
+  appearance: none;
+  min-height: 42px;
+  max-width: 100%;
+  padding: 0 34px 0 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
+}
+.team-status-select svg {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.team-tree-page .tree-context { margin: 0 0 8px; color: var(--text); font-size: 12px; }
+.team-tree-page .team-layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 12px; align-items: start; }
+.team-tree-page .tree-panel { min-width: 0; }
+.team-tree-page .tree-viewport { overflow: visible; max-height: none; padding: 0 0 12px; border-radius: 20px; }
+.team-tree-page .tree-stage { position: relative; width: 100%; min-width: 0; padding: 10px 10px 24px; }
+.team-tree-page .tree-levels { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 48px; }
+.team-tree-page .tree-level { display: flex; justify-content: center; align-items: stretch; gap: 14px; width: 100%; min-width: 0; }
+.team-tree-page .branch-columns { display: grid; grid-template-columns: repeat(4, var(--tree-card-width)); justify-content: center; align-items: start; gap: 14px; }
+.team-tree-page .tree-branch, .team-tree-page .desktop-branch-node { width: var(--tree-card-width); min-width: 0; }
+.team-tree-page .desktop-descendants { display: flex; flex-direction: column; gap: 28px; margin-top: 28px; }
+.team-tree-page .tree-connections { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; z-index: 0; }
+.team-tree-page .tree-edge { fill: none; stroke: #a6abb4; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.team-tree-page .person-card { width: var(--tree-card-width); flex: 0 0 var(--tree-card-width); min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-card); transition: box-shadow 120ms; }
+.team-tree-page .person-card.is-selected { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal), var(--shadow-card); }
+.team-tree-page .person-card.is-match { border-color: var(--signal); }
+.team-tree-page .person-open { display: flex; align-items: flex-start; width: 100%; gap: 9px; padding: 0; background: none; border: 0; text-align: left; color: var(--ink); }
+.team-tree-page :is(.person-open, .example-executors > span) > .person-badges {
+  flex: none;
+  inline-size: max-content;
+}
+.team-tree-page .person-open:hover .node-name { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 3px; }
+.team-tree-page .person-open .avatar { width: 34px; height: 34px; font-size: 11px; margin-top: 1px; }
+.team-tree-page .node-identity { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.team-tree-page .efficiency-ring-tree { --efficiency-size: 32px; }
+.team-tree-page .node-name { font-size: 14px; font-weight: 500; line-height: 1.3; overflow-wrap: normal; overflow: hidden; text-overflow: ellipsis; }
+.team-tree-page .node-role { font-size: 12px; line-height: 1.4; color: var(--text); overflow-wrap: anywhere; }
+.team-tree-page .node-metrics { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; }
+.team-tree-page .category-button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 6px; min-height: 34px; padding: 4px 6px; border: 0; border-radius: 8px; background: none; color: var(--text); font-size: 12px; text-align: left; }
+.team-tree-page .category-button:hover { background: var(--surface-2); }
+.team-tree-page .category-value { min-width: 24px; text-align: center; padding: 2px 6px; border-radius: 7px; background: var(--surface-2); font: 500 12px/1.4 var(--font-mono); color: var(--ink); }
+.team-tree-page .task-card-shared { background: #f0eafb; color: #684299; }
+.team-tree-page .node-metrics .tag { height: 21px; padding: 0 7px; font-size: 9px; letter-spacing: .03em; }
+.team-tree-page .node-toggle { display: flex; width: 100%; align-items: center; justify-content: center; gap: 6px; min-height: 34px; margin-top: 10px; padding: 4px 0 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font-size: 11px; }
+.team-tree-page .node-toggle svg { flex: none; transition: transform 120ms; }
+.team-tree-page .node-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.team-tree-page .node-toggle:disabled { cursor: default; color: var(--text-faint); }
+.team-tree-page .root-person { width: 580px; flex-basis: 580px; display: grid; grid-template-columns: minmax(0, 1fr) 242px; column-gap: 16px; align-items: center; padding: 18px 20px; }
+.team-tree-page .root-person .person-open { grid-column: 1; }
+.team-tree-page .root-person .person-open .avatar { width: 46px; height: 46px; font-size: 15px; }
+.team-tree-page .root-person .node-name { font-size: 17px; }
+.team-tree-page .root-person .node-role { font-size: 12px; }
+.team-tree-page .root-person .node-metrics { grid-column: 2; grid-row: 1 / 3; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.team-tree-page .root-person .category-button { flex-direction: column-reverse; justify-content: center; min-height: 72px; padding: 8px 4px; text-align: center; gap: 8px; }
+.team-tree-page .root-person .category-value { font-size: 20px; background: none; }
+.team-tree-page .root-person .node-toggle { grid-column: 1; justify-content: flex-start; margin-top: 6px; border: 0; min-height: 28px; }
+.team-tree-page .team-aside { display: flex; flex-direction: column; gap: 8px; }
+.team-tree-page .summary-card, .team-tree-page .legend-card { border-radius: 18px; padding: 0 14px; }
+.team-tree-page .summary-top, .team-tree-page .legend-card summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 46px;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--ink);
+}
+.team-tree-page .summary-top::-webkit-details-marker,
+.team-tree-page .legend-card summary::-webkit-details-marker { display: none; }
+.team-tree-page .summary-top::after, .team-tree-page .legend-card summary::after { content: '+'; font-size: 18px; font-weight: 400; }
+.team-tree-page details[open] > .summary-top::after, .team-tree-page .legend-card details[open] summary::after { content: '−'; }
+.team-tree-page .summary-total { margin-left: auto; font: 500 16px/1 var(--font-mono); }
+.team-tree-page .summary-context { margin: 0; color: var(--text); font-size: 12px; }
+.team-tree-page .summary-card[open], .team-tree-page .legend-card:has(details[open]) { padding-bottom: 14px; }
+.team-tree-page .summary-categories { display: flex; flex-direction: column; gap: 12px; margin: 20px 0 0; }
+.team-tree-page .summary-categories > div { display: flex; gap: 10px; justify-content: space-between; align-items: center; }
+.team-tree-page .summary-categories dt { font-size: 12px; }
+.team-tree-page .summary-categories dd { margin: 0; color: var(--ink); font: 500 15px/1.2 var(--font-mono); }
+.team-tree-page .summary-note { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--text); font-size: 11px; line-height: 1.5; }
+.team-tree-page .tree-legend { margin: 18px 0 0; }
+.team-tree-page .tree-legend > div + div { margin-top: 16px; }
+.team-tree-page .tree-legend dt { color: var(--ink); font-size: 12px; font-weight: 500; }
+.team-tree-page .tree-legend dd { margin: 5px 0 0; color: var(--text); font-size: 11px; line-height: 1.5; }
+.team-tree-page .common-example { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.team-tree-page .common-example:empty { display: none; }
+.team-tree-page .common-title { display: block; margin: 10px 0 12px; padding: 0; border: 0; background: none; font: 500 13px/1.45 var(--font-text); color: var(--ink); text-align: left; cursor: pointer; }
+.team-tree-page .common-title:hover { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 3px; }
+.team-tree-page .common-example .example-facts { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.team-tree-page .example-facts dt { font-size: 10px; color: var(--text); }
+.team-tree-page .example-facts dd { margin: 3px 0 0; font-size: 11px; color: var(--ink); line-height: 1.5; }
+.team-tree-page .example-executors { display: flex; flex-direction: column; gap: 4px; }
+.team-tree-page .example-executors > span { display: flex; align-items: center; gap: 6px; }
+.team-tree-page .example-executors .avatar { width: 20px; height: 20px; font-size: 8px; }
+.team-tree-page .tree-empty { padding: 42px 24px; text-align: center; border-radius: 20px; }
+.team-tree-page .tree-empty p { margin: 0 0 16px; }
+.team-tree-page .mobile-tree { display: none; }
+.team-tree-page button:focus-visible, .team-tree-page summary:focus-visible, .team-tree-page .tree-viewport:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.team-tree-page [hidden] { display: none !important; }
+.team-tree-page[data-layout="compact"] .team-layout { grid-template-columns: minmax(0, 1fr); }
+.team-tree-page[data-layout="compact"] .team-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.team-tree-page[data-layout="mobile"] .team-layout { grid-template-columns: minmax(0, 1fr); }
+.team-tree-page[data-layout="mobile"] .summary-categories { margin-top: 12px; }
+.team-tree-page[data-layout="mobile"] .summary-note { margin-top: 10px; }
+.team-tree-page[data-layout="mobile"] .tree-legend { margin-top: 4px; }
+
+@media (max-width: 900px) {
+  .team-tree-page .page-head.team-head { display: none; }
+}
+
+@media (max-width: 560px) {
+  .team-tree-page .team-toolbar { flex-wrap: nowrap; }
+  .team-tree-page .team-toolbar .tree-actions { display: none; }
+  .team-tree-page .team-filter-button { display: inline-flex; gap: 6px; flex: none; }
+  .team-sheet-controls .team-status-select { width: 100%; }
+  .team-sheet-controls .team-status-select select { width: 100%; }
+}
+.team-tree-page[data-layout="mobile"] .desktop-tree { display: none; }
+.team-tree-page[data-layout="mobile"] .mobile-tree, .team-tree-page[data-layout="mobile"] .mobile-children { display: block; list-style: none; padding: 0; margin: 0; }
+.team-tree-page[data-layout="mobile"] .mobile-item { list-style: none; margin: 0 0 6px; padding: 0; }
+.team-tree-page[data-layout="mobile"] .mobile-item .person-card { width: auto; display: block; margin-left: calc(min(var(--depth), 2) * 10px); padding: 8px 10px; }
+.team-tree-page[data-layout="mobile"] .mobile-children { margin-top: 6px; }
+.team-tree-page[data-layout="mobile"] .mobile-tree .person-open { min-height: 44px; align-items: center; }
+.team-tree-page[data-layout="mobile"] .mobile-tree .person-open .avatar { width: 38px; height: 38px; font-size: 12px; }
+.team-tree-page[data-layout="mobile"] .mobile-tree .node-name { font-size: 14px; }
+.team-tree-page[data-layout="mobile"] .mobile-tree .node-role { font-size: 12px; }
+.team-tree-page[data-layout="mobile"] .mobile-tree .node-metrics { margin-top: 6px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.team-tree-page[data-layout="mobile"] .mobile-tree .category-button { flex-direction: column-reverse; justify-content: center; min-height: 44px; gap: 2px; padding: 3px 2px; text-align: center; font-size: 11px; }
+.team-tree-page[data-layout="mobile"] .mobile-tree .category-value { font-size: 14px; min-width: 26px; }
+.team-tree-page[data-layout="mobile"] .mobile-tree .node-toggle { min-height: 36px; justify-content: center; border-top: 1px solid var(--line); margin-top: 4px; }
+
+.team-tree-page .root-group, .team-tree-page .branch-rows { display: flex; flex-direction: column; gap: 48px; min-width: 0; }
+.team-tree-page .branch-rows:empty { display: none; }
+.team-tree-page .tree-load-note { padding: 8px 12px; margin: 0 0 8px; font-size: 13px; }
+.team-tree-page .tree-load-note .chip { margin-left: 8px; }
+.team-tree-page .person-card.is-disabled { opacity: .65; }

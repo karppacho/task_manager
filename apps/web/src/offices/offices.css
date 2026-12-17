@@ -1,0 +1,953 @@
+/* «Отделы и офисы» (wave C): the cards by department, «Команда офиса» and the page of an employee. Tokens from styles.css.
+   styles.css comes after this file in the bundle, so every rule sits under .offices to outweigh its single-class ones. */
+
+.offices {
+  /* The white laid over a pastel card behind «Без просрочек» (the test of palette.ts checks the text on it), and the light red of
+     every «просрочена» with a thin red rim, so that it stands out on the peach and the pink cards too: red text on it reads at 4.5:1. */
+  --flag-alpha: 0.72;
+  --late-bg: #fcd9d6;
+  --late-rim: inset 0 0 0 1px rgba(179, 38, 30, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* The six pastel families (palette.ts). A family is two light backgrounds, which the cards of a section take in turn, and one fuller
+   tone for the round icons and the initials; ink on every one of them reads at 4.5:1 or better (palette.test.ts reads these lines). */
+
+.offices .tint-yellow {
+  --tint-a: #fff6d6;
+  --tint-b: #ffeeb4;
+  --tint-strong: #ffd34d;
+}
+
+.offices .tint-peach {
+  --tint-a: #ffeadd;
+  --tint-b: #ffdcc7;
+  --tint-strong: #ffb68c;
+}
+
+.offices .tint-mint {
+  --tint-a: #e4f6ea;
+  --tint-b: #d0ecd9;
+  --tint-strong: #8fd8ab;
+}
+
+.offices .tint-blue {
+  --tint-a: #e3effd;
+  --tint-b: #cfe3fa;
+  --tint-strong: #8fc1f2;
+}
+
+.offices .tint-lavender {
+  --tint-a: #ede8fc;
+  --tint-b: #ded6f7;
+  --tint-strong: #b9a8f1;
+}
+
+.offices .tint-pink {
+  --tint-a: #fde7ef;
+  --tint-b: #f9d5e3;
+  --tint-strong: #f29fc0;
+}
+
+/* «Вся компания» or «Ваша ветка» over the cards; the search of the screen is in the header of «Задачи» (decision 02.11). */
+
+.offices .office-scope {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* Plaques: «1 просрочена» in red, «Без просрочек» in white over the colour of the card */
+
+.offices .office-flag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, var(--flag-alpha));
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.offices .office-flag.is-late {
+  background: var(--late-bg);
+  box-shadow: var(--late-rim);
+  color: var(--danger);
+}
+
+/* Levels: breadcrumbs on a computer, the bar with the arrow back on a phone */
+
+.offices .office-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  font-size: 14px;
+}
+
+.offices .office-crumb {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.offices .office-crumb:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.offices .office-crumb.is-current {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: default;
+}
+
+.offices .office-crumb-sep {
+  color: var(--text-faint);
+}
+
+.offices .office-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.offices .office-back {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+}
+
+.offices .office-bar-title {
+  margin: 0;
+  min-width: 0;
+  font: 400 20px/1.2 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* The head of a team: the heading and the count on the left, the search on the right */
+
+.offices .office-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.offices .office-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.offices .office-title {
+  margin: 0;
+  font: 300 30px/1.1 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.offices .office-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  color: var(--text);
+}
+
+/* Departments: a heading with the round-cornered square of the family, then the cards */
+
+.offices .office-units {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.offices .office-unit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.offices .office-unit-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 600 18px/1.25 var(--font-text);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.offices .office-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--tint-strong);
+  color: var(--ink);
+}
+
+/* Cards: as many columns as fit, one on a phone. A card is one button; the yellow ring of the hand and of the keyboard is the
+   «chosen» card of the concept. */
+
+.offices .office-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offices .office-cards > li {
+  display: flex;
+  min-width: 0;
+}
+
+.offices .office-card {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--tint-a);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.offices .office-card.is-alt {
+  background: var(--tint-b);
+}
+
+.offices .office-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--signal);
+}
+
+@media (hover: hover) {
+  .offices .office-card:hover {
+    box-shadow: 0 0 0 2px var(--signal);
+  }
+}
+
+.offices .office-card-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--tint-strong);
+  color: var(--ink);
+}
+
+/* On a computer the icons of the departments are a little bigger (decision 30.10, evening); a phone keeps the sizes above. After
+   both rules, which have the same weight. The size of a drawing in CSS outweighs the attributes of its svg. */
+@media (min-width: 901px) {
+  .offices .office-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+
+  .offices .office-badge svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .offices .office-card-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .offices .office-card-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.offices .office-card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.offices .office-card-title {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.offices .office-card-facts {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.offices .office-card .office-flag {
+  margin-top: 4px;
+}
+
+.offices .office-card-arrow {
+  flex: none;
+  display: grid;
+  color: var(--text);
+}
+
+/* Search results: the cards and the people under their own headings */
+
+.offices .office-found {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.offices .office-section {
+  margin: 0;
+  font: 600 18px/1.25 var(--font-text);
+  color: var(--ink);
+}
+
+/* The team: a card per person in the colour of the person, with the photo or initials at the top. The container is the list, not
+   the screen (the sidebar eats 240 px of a computer): a list narrower than 480 px has one column, and each card lies on its side. */
+
+.offices .office-team {
+  container: office-team / inline-size;
+}
+
+.offices .office-people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offices .office-person {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px 16px 16px;
+  border-radius: 22px;
+  background: var(--tint-a);
+}
+
+.offices :is(.office-person-main, .office-task-author, .employee-heading) > .person-badges {
+  flex: none;
+  inline-size: max-content;
+}
+
+.offices .office-person-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.offices .office-person-main:hover .office-person-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A person's circle everywhere in the tab: the fuller tone of the family under the initials (a photo covers it). */
+.offices .office-avatar {
+  background: var(--tint-strong);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.offices .office-person .office-avatar {
+  width: 56px;
+  height: 56px;
+  font-size: 19px;
+}
+
+.offices .office-person-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.offices .office-person-name {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.offices .office-person-role {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.offices .office-person-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.offices .office-person-count {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.offices .office-person-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.offices .office-person-actions .btn {
+  justify-content: center;
+}
+
+.offices .office-link {
+  align-self: flex-start;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--tone-blue-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@container office-team (max-width: 479px) {
+  .offices .office-people {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offices .office-person {
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .offices .office-person-main {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .offices .office-person .office-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 15px;
+  }
+
+  /* The numbers go under the name, level with it: 44 px of the photo and 12 of the gap. */
+  .offices .office-person-stats {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding-left: 56px;
+  }
+
+  .offices .office-person-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .offices .office-person-actions .btn {
+    flex: 1 1 0;
+  }
+
+  .offices .office-link {
+    flex: none;
+    min-height: 44px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* The page of an employee: the name and the role on the left, the actions on the right (under the name on a phone) */
+
+.offices .office-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.offices .office-profile-text {
+  min-width: 0;
+}
+
+.offices .employee-heading .office-profile-text {
+  overflow-wrap: anywhere;
+}
+
+.offices .office-profile-name {
+  margin: 0;
+  font: 300 30px/1.1 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.offices .office-profile-role {
+  margin: 6px 0 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.offices .office-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Three numbers in one card, a rule between them: the number big, its label under it. The markup keeps the term first. */
+
+.offices .office-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 6px 0;
+}
+
+.offices .office-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.offices .office-figure + .office-figure {
+  border-left: 1px solid var(--line);
+}
+
+.offices .office-figure dt {
+  order: 2;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.offices .office-figure-value {
+  order: 1;
+  margin: 0;
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.offices .office-figure-value.is-danger {
+  color: var(--danger);
+}
+
+.offices .office-figure-note {
+  order: 3;
+  margin: 0;
+  color: var(--text);
+  font-size: 12px;
+}
+
+/* The four filters: the chosen one is yellow, the count is a small plain number */
+
+.offices .office-filters .chip {
+  height: 40px;
+  padding: 0 16px;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.offices .office-filters .chip.is-active {
+  background: var(--signal);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.offices .office-chip-count {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.offices .office-filters .chip.is-active .office-chip-count {
+  color: var(--ink);
+}
+
+/* The tasks of an employee: a table while the list is wide, a card per task under 880 px of its own width.
+   880 leaves some room over the 852 the five columns and the paddings take: 12 + 16 + 1 on each side of a row, 180 for the title
+   (it may be longer), 130 + 150 + 120 + 150 for the author, the status, the deadline and «Осталось», and four gaps of 16. */
+
+.offices .office-tasks {
+  container: office-tasks / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 12px 16px;
+}
+
+.offices .office-tasks-head,
+.offices .office-task {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(190px, 22cqi, 232px) 150px 120px 150px;
+  gap: 16px;
+  align-items: center;
+}
+
+.offices .office-tasks-head {
+  padding: 4px 17px 0;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.offices .office-task {
+  position: relative;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.offices .office-task:hover {
+  background: #fffdf5;
+}
+
+.offices .office-task-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.offices .office-task-icon {
+  flex: none;
+  display: grid;
+  margin-top: 1px;
+  color: var(--text);
+}
+
+.offices .office-task-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.offices .office-task-name .task-title {
+  font-size: 14px;
+}
+
+.offices .office-task-name .task-open {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.offices .office-task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.offices .office-task-meta:empty {
+  display: none;
+}
+
+.offices .office-task-facts {
+  display: contents;
+}
+
+.offices .office-task-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.offices .office-task-author .office-avatar {
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+}
+
+/* The author's name sits above the stretched title button, so it stays clickable. */
+.offices .office-task-author .person-link {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  text-decoration: none;
+}
+
+.offices .office-task .person-link:hover {
+  text-decoration: underline;
+}
+
+/* The status in a plaque of its own, plain case: «Просрочена» in red, otherwise the tone the board gives the status. */
+.offices .office-status {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.offices .office-status.is-late {
+  background: var(--late-bg);
+  box-shadow: var(--late-rim);
+  color: var(--danger);
+}
+
+.offices .office-status.is-slate {
+  background: var(--tone-slate-bg);
+  color: var(--tone-slate-ink);
+}
+
+.offices .office-status.is-blue {
+  background: var(--tone-blue-bg);
+  color: var(--tone-blue-ink);
+}
+
+.offices .office-status.is-green {
+  background: var(--tone-green-bg);
+  color: var(--tone-green-ink);
+}
+
+.offices .office-status.is-sand {
+  background: var(--tone-sand-bg);
+  color: var(--tone-sand-ink);
+}
+
+/* «Осталось 3 ч» in a plaque over the bar of the time that has gone: red once the deadline has passed, yellow on the day of it. */
+.offices .office-left {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+
+.offices .office-left-label {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.offices .office-left-label.is-calm {
+  background: #eceef2;
+  color: var(--text);
+}
+
+.offices .office-left-label.is-today {
+  background: #ffefb8;
+  color: var(--ink);
+}
+
+.offices .office-left-label.is-late {
+  background: var(--late-bg);
+  box-shadow: var(--late-rim);
+  color: var(--danger);
+}
+
+.offices .office-left-bar {
+  flex: none;
+}
+
+.offices .progress-fill.is-calm {
+  background: #727b8c;
+}
+
+.offices .progress-fill.is-today {
+  background: var(--signal);
+}
+
+.offices .progress-fill.is-late {
+  background: var(--danger);
+}
+
+@container office-tasks (max-width: 879px) {
+  .offices .office-tasks {
+    padding: 12px;
+  }
+
+  .offices .office-tasks-head {
+    display: none;
+  }
+
+  /* A card per task: the title; the author, small; the status, the deadline and «Осталось» in one wrapping line; the bar. */
+  .offices .office-task {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 14px;
+  }
+
+  .offices .office-task-title {
+    flex: 1 1 100%;
+  }
+
+  .offices .office-task-name .task-open {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .offices .office-task-facts,
+  .offices .office-left {
+    display: contents;
+  }
+
+  .offices .office-task-author {
+    order: 1;
+    flex: 1 1 100%;
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .offices .office-task-author .avatar {
+    display: none;
+  }
+
+  .offices .office-task-author .person-badges .avatar {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .offices .office-status,
+  .offices .office-task .due,
+  .offices .office-left-label {
+    order: 2;
+  }
+
+  .offices .office-left-bar {
+    order: 3;
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .offices .office-title,
+  .offices .office-profile-name {
+    font-size: 24px;
+  }
+
+  .offices .office-profile {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .offices .office-filters .chip {
+    height: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .offices .office-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .offices .office-card {
+    padding: 14px;
+  }
+
+  .offices .office-figure-value {
+    font-size: 26px;
+  }
+}
+
+/* The three numbers of a page share 264 px at 320: a word of a label must not stick out of its cell. */
+@media (max-width: 360px) {
+  .offices .office-figure {
+    padding: 10px 6px;
+  }
+
+  .offices .office-figure dt {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+}

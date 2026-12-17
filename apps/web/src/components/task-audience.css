@@ -1,0 +1,30 @@
+.task-audience-fields { display: grid; gap: 16px; }
+.task-visibility, .task-audience-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.task-visibility button { min-height: 38px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; background: var(--surface); color: var(--text); }
+.task-visibility button[aria-pressed="true"] { background: var(--signal); color: #171713; border-color: var(--signal); font-weight: 650; }
+.task-audience-fields summary { cursor: pointer; padding: 10px 12px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; }
+.task-audience-fields summary > span { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+.task-audience-menu { margin-top: 5px; padding: 5px; border: 1px solid var(--line); border-radius: 12px; }
+.task-audience-menu label { display: flex; align-items: center; gap: 10px; padding: 4px 8px; min-height: 34px; cursor: pointer; }
+.task-audience-menu label:hover { background: var(--surface-2); }
+.task-audience-menu .task-audience-child { padding-left: 30px; }
+.task-audience-tags span { border-radius: 7px; padding: 2px 7px; background: var(--surface-2); font-size: 12px; }
+@media (max-width: 520px) {
+  .field-row.task-creation-deadline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .task-creation-deadline .input { min-width: 0; padding-inline: clamp(4px, 2vw, 10px); }
+}
+.task-deadline-error { border-radius: 14px; padding: 10px 14px; background: #fbe9e7; color: #a12b23; font-size: 14px; }
+@media (pointer: coarse) { .task-audience-menu label, .task-visibility button { min-height: 44px; } }
+.task-editor-form { container: task-editor / inline-size; }
+@media (min-width: 761px) { dialog.panel:has(.task-creation-form) { width: min(820px, 100vw); } }
+.task-audience-layout { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(180px,.75fr); align-items: start; gap: 16px; }
+.task-audience-preview { min-width: 0; border: 1px solid var(--line); border-top: 3px solid var(--signal); border-radius: 12px; padding: 16px; }
+.task-audience-preview label, .task-audience-preview dl { display: grid; gap: 5px; margin: 10px 0 0; font-size: 13px; }
+.task-audience-preview dt { color: var(--text-faint); }
+.task-audience-preview dd { margin: 0 0 5px; font-weight: 600; overflow-wrap: anywhere; }
+.task-audience-preview h3 { margin: 12px 0; font-size: 17px; overflow-wrap: anywhere; }
+@container task-editor (max-width: 590px) { .task-audience-layout { grid-template-columns: minmax(0,1fr); } }
+
+.task-audience-preview-trigger { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 30px; border: 0; padding: 0; background: transparent; color: var(--ink); text-align: left; font: 600 13px/1.35 var(--font-text); cursor: pointer; }
+.task-audience-preview-trigger:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+@media (max-width: 900px) { .task-audience-preview { padding: 9px 12px; border-top-width: 1px; border-radius: 14px; } }

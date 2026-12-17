@@ -1,0 +1,602 @@
+/*
+ * «Роадмап»: tasks as bars on a day axis. Tokens from styles.css.
+ * Every rule sits under .roadmap: this file comes before styles.css in the bundle (main.tsx imports styles.css after App), so a
+ * rule that only repeats a selector of styles.css would lose to it.
+ *
+ * One scroller holds the whole timeline. The day scale sticks to its top and the names to its left, so they stay in view while the rest scrolls. Positions inside the canvas are in px,
+ * set from the layout; --day-w is the width of a day and --days their number.
+ */
+
+.roadmap {
+  /* The names stay at the left edge while the axis scrolls. */
+  --label-w: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.roadmap .roadmap-toolbar .segmented {
+  margin-right: 0;
+}
+
+.roadmap .roadmap-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.roadmap .roadmap-error .error-note {
+  flex: 1 1 280px;
+}
+
+/* The board: a strip above the timeline, the timeline, the legend below */
+
+.roadmap .roadmap-board {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+}
+
+.roadmap .roadmap-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 16px;
+}
+
+.roadmap .roadmap-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--text);
+}
+
+.roadmap .roadmap-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.roadmap .roadmap-nav .chip {
+  height: 36px;
+  padding: 0 14px;
+}
+
+.roadmap .roadmap-scroll {
+  position: relative;
+  overflow: auto;
+  /* The width of what is on view is the unit of cqw below: a name that sticks to the left edge is never wider than the screen. */
+  container-type: inline-size;
+  /* Taller than the window: the rows scroll inside the board and the day scale stays on top. */
+  max-height: max(360px, calc(100dvh - 330px));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overscroll-behavior-x: contain;
+}
+
+.roadmap .roadmap-canvas {
+  position: relative;
+  width: calc(var(--label-w) + var(--days) * var(--day-w));
+  min-width: 100%;
+}
+
+/* The day scale: two rows of ticks (weeks over days, months over weeks) */
+
+.roadmap .roadmap-axis {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  height: 41px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.roadmap .roadmap-corner {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  flex: 0 0 var(--label-w);
+  display: flex;
+  align-items: flex-end;
+  padding: 0 16px 8px;
+  background: var(--surface);
+  box-shadow: inset -1px 0 0 var(--line);
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.roadmap .roadmap-ticks {
+  flex: 0 0 calc(var(--days) * var(--day-w));
+}
+
+.roadmap .roadmap-ticks-row {
+  position: relative;
+  height: 20px;
+}
+
+.roadmap .roadmap-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  /* Clipped, not hidden: hidden would make the tick a scroller and take the stickiness of its text from it. */
+  overflow: clip;
+  box-shadow: inset 1px 0 0 var(--line);
+  font: 400 12px/1 var(--font-mono);
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.roadmap .roadmap-ticks-row:first-child .roadmap-tick {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* The name of a week or a month sticks to the edge of what is on view (right of the names column) while the period is in view. */
+.roadmap .roadmap-tick-text {
+  position: sticky;
+  left: calc(var(--label-w) + 6px);
+}
+
+/* Days (weeks scale): the number in the middle of the day */
+.roadmap .is-weeks .roadmap-ticks-row + .roadmap-ticks-row .roadmap-tick {
+  justify-content: center;
+  padding: 0;
+}
+
+.roadmap .roadmap-tick.is-weekend {
+  color: var(--text-faint);
+}
+
+.roadmap .roadmap-tick.is-today {
+  background: var(--signal);
+  box-shadow: none;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Under the rows: shaded weekends, the lines between the days, the column of today and the line of the present moment */
+
+.roadmap .roadmap-grid {
+  position: absolute;
+  /* Under the day scale (41px), not over it. */
+  top: 41px;
+  bottom: 0;
+  left: var(--label-w);
+  width: calc(var(--days) * var(--day-w));
+  pointer-events: none;
+}
+
+.roadmap .is-weeks .roadmap-grid {
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: var(--day-w) 100%;
+}
+
+.roadmap .roadmap-grid > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.roadmap .roadmap-weekend {
+  background: rgba(15, 17, 21, 0.035);
+}
+
+.roadmap .roadmap-rule {
+  width: 1px;
+  background: var(--line);
+}
+
+.roadmap .roadmap-rule.is-strong {
+  background: rgba(15, 17, 21, 0.16);
+}
+
+.roadmap .roadmap-today-column {
+  background: rgba(255, 183, 0, 0.12);
+}
+
+.roadmap .roadmap-today {
+  width: 2px;
+  margin-left: -1px;
+  background: var(--signal);
+}
+
+/* Groups and rows */
+
+/* Positioned, so that the group is painted over the grid in one piece. */
+.roadmap .roadmap-group {
+  position: relative;
+}
+
+.roadmap .roadmap-group-head {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.roadmap .roadmap-group-text {
+  position: sticky;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  width: fit-content;
+  max-width: 100cqw;
+  padding: 10px 16px;
+}
+
+.roadmap .roadmap-group-title {
+  margin: 0;
+  font: 500 15px/1.3 var(--font-text);
+  color: var(--ink);
+}
+
+.roadmap .roadmap-group-sub {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.roadmap .roadmap-group-count {
+  color: var(--text-faint);
+}
+
+.roadmap .roadmap-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roadmap .roadmap-row {
+  position: relative;
+  display: flex;
+  min-height: 52px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Where there is a pointer to hover with: on a touch screen the highlight would stay on the row last touched. */
+@media (hover: hover) {
+  .roadmap .roadmap-row:hover {
+    background: rgba(255, 183, 0, 0.07);
+  }
+
+  .roadmap .roadmap-row:hover .roadmap-label {
+    background: #fffaf0;
+  }
+}
+
+/* The name of a task and what goes with it: the whole cell opens the task */
+.roadmap .roadmap-label {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  flex: 0 0 var(--label-w);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: inset -1px 0 0 var(--line);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.roadmap .roadmap-label:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+
+.roadmap .roadmap-title {
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.roadmap .roadmap-title.is-finished {
+  color: var(--text);
+  text-decoration: line-through;
+}
+
+/* Said to a screen reader only: the indent says it to everyone else. */
+.roadmap .roadmap-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Under the title: the marks («Горит», «Просрочено») and then who and when; the tail is what gives way when it is tight */
+.roadmap .roadmap-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.roadmap .roadmap-meta .tag {
+  flex: none;
+  height: 18px;
+  padding: 0 7px;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.roadmap .roadmap-meta-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roadmap .roadmap-due.is-overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* A subtask: set in from its task with the corner of a tree line, the lines run on while the subtasks follow each other */
+.roadmap .roadmap-row.is-subtask .roadmap-label {
+  padding-left: 40px;
+}
+
+.roadmap .roadmap-row.is-subtask .roadmap-title {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.roadmap .roadmap-row.is-subtask .roadmap-label::before,
+.roadmap .roadmap-row.is-subtask:has(+ .roadmap-row.is-subtask) .roadmap-label::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  width: 10px;
+  border-left: 2px solid var(--underlay);
+}
+
+.roadmap .roadmap-row.is-subtask .roadmap-label::before {
+  top: 0;
+  height: 50%;
+  border-bottom: 2px solid var(--underlay);
+  border-bottom-left-radius: 8px;
+}
+
+.roadmap .roadmap-row.is-subtask:has(+ .roadmap-row.is-subtask) .roadmap-label::after {
+  top: 50%;
+  bottom: 0;
+}
+
+/* The bars */
+
+.roadmap .roadmap-track {
+  position: relative;
+  flex: 0 0 calc(var(--days) * var(--day-w));
+  /* Not hidden: that would make the track a scroller and take the names' stickiness from it. Clipped, the date note at the
+     end of the timeline does not widen what scrolls. */
+  overflow: clip;
+}
+
+.roadmap .roadmap-bar,
+.roadmap .roadmap-swatch {
+  --bar-bg: var(--tone-blue-bg);
+  --bar-line: rgba(31, 78, 140, 0.45);
+  background-color: var(--bar-bg);
+  box-shadow: inset 0 0 0 1px var(--bar-line);
+}
+
+.roadmap .roadmap-bar.is-new,
+.roadmap .roadmap-swatch.is-new {
+  --bar-bg: var(--tone-slate-bg);
+  --bar-line: rgba(52, 73, 95, 0.45);
+}
+
+.roadmap .roadmap-bar.is-done,
+.roadmap .roadmap-swatch.is-done {
+  --bar-bg: var(--tone-green-bg);
+  --bar-line: rgba(19, 107, 94, 0.45);
+}
+
+.roadmap .roadmap-bar.is-cancelled,
+.roadmap .roadmap-swatch.is-cancelled {
+  --bar-bg: var(--tone-sand-bg);
+  --bar-line: rgba(106, 86, 52, 0.45);
+  background-image: repeating-linear-gradient(135deg, rgba(106, 86, 52, 0.2) 0 4px, transparent 4px 8px);
+}
+
+/* Overdue is red and striped: not by colour alone. «Горит» is a yellow ring around the bar, whatever its fill. */
+.roadmap .roadmap-bar.is-overdue,
+.roadmap .roadmap-swatch.is-overdue {
+  --bar-bg: var(--danger);
+  --bar-line: transparent;
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0 5px, transparent 5px 10px);
+}
+
+.roadmap .roadmap-bar.is-hot,
+.roadmap .roadmap-swatch.is-hot {
+  box-shadow:
+    inset 0 0 0 1px var(--bar-line),
+    0 0 0 2px var(--signal);
+}
+
+.roadmap .roadmap-bar {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  height: 22px;
+  min-width: 6px;
+  margin-top: -11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.roadmap .roadmap-row.is-subtask .roadmap-bar {
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 6px;
+}
+
+/* The task began before the timeline does, or ends after it: the cut end is flat */
+.roadmap .roadmap-bar.is-clipped-start {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.roadmap .roadmap-bar.is-clipped-end {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.roadmap .roadmap-bar.is-saving {
+  opacity: 0.55;
+}
+
+/* The date at the end of a bar; while the edge is dragged, the day it would take */
+.roadmap .roadmap-note {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  margin-left: 8px;
+  transform: translateY(-50%);
+  font: 400 12px/1 var(--font-mono);
+  white-space: nowrap;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.roadmap .roadmap-bar.is-dragging .roadmap-note {
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--signal);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* The edge to drag: a wider grip than the bar's own end, shown on hover */
+.roadmap .roadmap-handle {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  right: -7px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.roadmap .roadmap-handle::before {
+  content: '';
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--graphite);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+@media (hover: hover) {
+  .roadmap .roadmap-bar:hover .roadmap-handle::before {
+    opacity: 0.85;
+  }
+}
+
+.roadmap .roadmap-bar.is-dragging .roadmap-handle::before {
+  opacity: 0.85;
+}
+
+.roadmap .roadmap-board:has(.is-dragging) {
+  cursor: ew-resize;
+  user-select: none;
+}
+
+/* The legend */
+
+.roadmap .roadmap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 10px 16px 12px;
+  list-style: none;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.roadmap .roadmap-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.roadmap .roadmap-swatch {
+  display: inline-block;
+  width: 22px;
+  height: 10px;
+  border-radius: 4px;
+}
+
+.roadmap.is-narrow-labels { --label-w: 208px; }
+.roadmap .roadmap-toolbar { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.roadmap .roadmap-toolbar .search { flex: 1 1 420px; width: auto; max-width: 420px; min-width: 0; }
+.roadmap-settings-trigger { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; gap: 6px; min-height: 42px; }
+.roadmap-current-settings { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.roadmap-current-settings .chip { min-height: 36px; }
+.roadmap-settings-form { display: grid; gap: 12px; }
+.roadmap-settings-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.roadmap-settings-form fieldset .segmented { display: flex; width: 100%; margin-top: 6px; }
+.roadmap-settings-form fieldset .segmented > button { flex: 1; min-height: 38px; min-width: 0; white-space: normal; }
+.roadmap-settings-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.roadmap .roadmap-scroll:focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
+
+@media (max-width: 1100px) {
+  .roadmap-current-settings { display: none; }
+}
+@media (max-width: 900px) {
+  .roadmap { --label-w: clamp(131px, 45cqw, 180px); gap: 9px; }
+  .roadmap.is-narrow-labels { --label-w: clamp(110px, 37cqw, 147px); }
+  .roadmap > .page-head { display: none; }
+  .roadmap .roadmap-toolbar .search { max-width: none; }
+  .roadmap .roadmap-settings-trigger { width: 42px; padding: 0; }
+  .roadmap-settings-trigger > span { display: none; }
+  .roadmap .roadmap-scroll { max-height: max(360px, calc(100dvh - 220px)); }
+  .roadmap .roadmap-label { padding: 6px 8px; }
+  .roadmap .roadmap-title { font-size: 13px; }
+  .roadmap .roadmap-meta { flex-wrap: wrap; gap: 4px; font-size: 11px; }
+  .roadmap .roadmap-row.is-subtask .roadmap-label { padding-left: 21px; }
+  .roadmap .roadmap-row.is-subtask .roadmap-label::before,
+  .roadmap .roadmap-row.is-subtask:has(+ .roadmap-row.is-subtask) .roadmap-label::after { left: 10px; }
+  .roadmap .roadmap-group-text { padding: 8px 10px; }
+  .roadmap .roadmap-strip, .roadmap .roadmap-legend { padding-inline: 10px; }
+  .roadmap .roadmap-summary .tag { display: none; }
+}
+@media (max-width: 390px) {
+  .roadmap-settings-fields { grid-template-columns: minmax(0,1fr); }
+}

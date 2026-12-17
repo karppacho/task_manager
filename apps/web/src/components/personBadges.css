@@ -1,0 +1,19 @@
+.person-badges { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; vertical-align: middle; }
+.person-badges:not(:where(.kanban-area *)):has(> .person-load) {
+  flex-flow: column nowrap;
+  justify-content: center;
+  inline-size: max-content;
+  flex: none;
+}
+.person-badges:not(:where(.kanban-area *)):has(> .person-load) .avatar { margin-inline: 0; }
+.rating-list .rating-row { grid-template-columns: 2ch max-content minmax(0, 1fr) max-content; }
+.person-action-row { position: relative; }
+.person-action-row > .person-row-action { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+.person-action-row > .person-row-action:focus-visible { outline: 2px solid currentColor; }
+.person-crown { position: absolute; right: -2px; top: -4px; pointer-events: none; line-height: 1; font-size: 14px; }
+.person-award-action { position: relative; display: inline-flex; flex: none; border: 0; border-radius: 50%; background: transparent; padding: 0; cursor: pointer; z-index: 2; font: inherit; color: inherit; }
+.person-award-action:focus-visible { outline: 2px solid currentColor; }
+.person-load { display: inline-block; width: fit-content; border-radius: 999px; padding: 3px 7px; font-size: 11px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.person-load-free { background: #e4f4e9; color: #24643c; }
+.person-load-busy { background: #ffe7e4; color: #a0322b; }
+.person-load-overloaded { background: #9b2736; color: #fff; }

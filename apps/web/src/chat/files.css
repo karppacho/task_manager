@@ -1,0 +1,267 @@
+/* Files in chats: the composer's attachment tray and the files under a message. */
+
+/* Composer */
+
+.chat-attach-wrap {
+  position: relative;
+  flex: none;
+}
+
+.chat-attach {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.chat-attach:hover:not(:disabled),
+.chat-attach[aria-expanded='true'] {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.chat-attach:disabled {
+  color: var(--text-faint);
+  cursor: default;
+  opacity: 0.5;
+}
+
+.chat-attach-menu {
+  position: fixed;
+  /* Above the sticky mobile header (20); native dialogs retain their own top layer. */
+  z-index: 25;
+  display: grid;
+  width: 200px;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.chat-attach-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chat-attach-menu button:hover {
+  background: var(--surface-2);
+}
+
+.chat-attach-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chat-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-tray-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 4px 4px 4px 4px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 13px;
+}
+
+.chat-tray-item.is-failed {
+  background: #fbe9e7;
+}
+
+.chat-tray-thumb {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--underlay);
+  object-fit: cover;
+}
+
+.chat-tray-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--underlay);
+  color: var(--text);
+}
+
+.chat-tray-text {
+  display: grid;
+  min-width: 0;
+  max-width: 180px;
+}
+
+.chat-tray-name {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-tray-state {
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+.chat-tray-item.is-failed .chat-tray-state {
+  color: var(--danger);
+}
+
+.chat-tray-bar {
+  height: 3px;
+  margin-top: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--underlay);
+}
+
+.chat-tray-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--signal);
+  transition: width 0.15s;
+}
+
+.chat-tray-remove {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -4px -4px -4px 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.chat-tray-remove:hover {
+  color: var(--danger);
+}
+
+/* Under a message */
+
+.chat-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-file-image {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--underlay);
+}
+
+.chat-file-image img {
+  display: block;
+  width: auto;
+  max-width: min(260px, 100%);
+  height: auto;
+  max-height: 220px;
+  min-width: 80px;
+  min-height: 60px;
+  object-fit: cover;
+}
+
+.chat-file-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 12px 6px 8px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.chat-file-link:hover {
+  background: var(--underlay);
+}
+
+.chat-file-link .chat-tray-icon {
+  background: var(--surface);
+}
+
+.chat-file-text {
+  display: grid;
+  min-width: 0;
+}
+
+.chat-file-name {
+  overflow: hidden;
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-file-size {
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+.chat-download-hint {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .chat-tray-text {
+    max-width: 140px;
+  }
+
+  .chat-file-image img {
+    max-width: 100%;
+  }
+}

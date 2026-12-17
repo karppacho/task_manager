@@ -1,0 +1,42 @@
+.telegram-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.telegram-actions .btn {
+  min-height: 44px;
+}
+
+/* The Telegram column of «Настройки уведомлений»: a second select beside the push one. */
+.prefs-row.prefs-row-tg {
+  grid-template-columns: minmax(0, 1fr) 190px 190px;
+}
+
+.prefs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.prefs-channel {
+  color: var(--text-faint);
+  font-size: 12.5px;
+}
+
+@media (max-width: 760px) {
+  .prefs-row.prefs-row-tg {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .prefs-row.prefs-row-tg .prefs-label {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .prefs-row.prefs-row-tg {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,61 @@
+.record-actions {
+  position: relative;
+  flex: none;
+}
+
+.record-actions-trigger {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.record-actions-trigger[aria-expanded='true'],
+.record-actions-trigger:hover {
+  background: var(--underlay);
+}
+
+.record-actions-options {
+  position: absolute;
+  z-index: 4;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 6px);
+  display: grid;
+  width: min(226px, calc(100vw - 42px));
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.record-actions-options button {
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.record-actions-options button:hover:not(:disabled),
+.record-actions-options button:focus-visible {
+  background: var(--surface-2);
+}
+
+.record-actions-options button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.record-actions-options .record-danger {
+  color: var(--danger);
+}

@@ -1,0 +1,430 @@
+/* People: employee card, «Сотрудники», «Структура». Tokens from styles.css. Owned by stage 1P. */
+
+.person-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.person-link:hover {
+  color: var(--ink);
+}
+
+.person-link.is-disabled {
+  color: var(--text);
+}
+
+.people-soon {
+  margin: 0;
+  padding: 24px;
+  color: var(--text);
+}
+
+/* Overview navigation and directory. */
+.main .overview-navigation {
+  display: flex;
+  flex-wrap: nowrap;
+  width: min(100%, 560px);
+  gap: 2px;
+  margin-bottom: 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.main .overview-navigation .chip {
+  flex: 1 1 0;
+  justify-content: center;
+  height: auto;
+  min-height: 40px;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.15;
+}
+
+.main .overview-navigation .chip.is-active {
+  background: var(--graphite);
+  color: var(--surface);
+  box-shadow: none;
+}
+
+.people-page, .people-tools { display: grid; align-content: start; gap: 10px; min-width: 0; }
+.people-page-overview .people-tools {
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 218px);
+  align-items: end;
+}
+.people-page-overview .structure-filters { grid-template-columns: minmax(0, 1fr); margin: 0; }
+.people-page-overview .structure-filters .field-label { font: 400 12px/1.3 var(--font-text); letter-spacing: normal; text-transform: none; }
+.people-page-overview .structure-filters select {
+  min-height: 42px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  background: var(--surface);
+}
+.people-page-overview .people-tabs, .people-page .people-head { margin: 0; }
+.people-head-overview .page-head-actions { flex: 1 1 100%; flex-wrap: nowrap; }
+.people-head-overview .page-head-actions .search { flex: 1 1 0; width: auto; min-width: 0; }
+.people-result-count { margin: 0 4px; font-size: 13px; }
+
+/* «Сотрудники» */
+
+.people-row {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.people-row:last-child {
+  border-bottom: 0;
+}
+
+.people-row:hover {
+  background: var(--surface-2);
+}
+
+.people-tag {
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.people-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font-size: 13px;
+}
+
+.people-empty {
+  margin: 0;
+  padding: 24px;
+}
+
+/* Package24: the agreed metrics row, without changing the directory's forms or filters. */
+.people-list { overflow: hidden; }
+.people-list .people-row { align-items: start; }
+.people-list .people-row:has(> .person-badges) {
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+}
+:is(.people-list .people-row, .card-head, .org-node) > .person-badges {
+  flex: none;
+  inline-size: max-content;
+  justify-self: start;
+}
+.people-list .people-row .avatar { margin-top: 1px; }
+.people-list .user-row-main { overflow-wrap: break-word; }
+.people-list .user-row-name { min-width: 0; }
+.people-metrics { display: grid; grid-template-columns: 62px 78px 76px 112px; gap: 12px; align-self: center; margin: 0 0 0 12px; }
+.people-metric { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; min-width: 0; }
+.people-metric-value { font: 500 20px/1.2 var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.people-metric-label { font: 400 11px/1.35 var(--font-text); color: var(--text); text-align: right; }
+.people-metric-detail { font: 400 11px/1.35 var(--font-text); color: var(--text-faint); text-align: right; }
+.people-metric.is-danger .people-metric-value { color: var(--danger); }
+.people-metric-value.is-unavailable { color: var(--text-faint); }
+.people-metrics-note { margin: 12px 4px 0; font-size: 12px; color: var(--text); }
+.people-metrics-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 12px; padding: 12px 16px; border-radius: 14px; background: var(--surface); font-size: 13px; }
+.people-metrics-notice button { border: 0; padding: 0; color: var(--ink); background: none; text-decoration: underline; text-underline-offset: 3px; }
+.people-list .people-row:focus-visible { outline: 2px solid var(--signal); outline-offset: -3px; }
+@media (max-width: 1100px) {
+  .people-list .people-row:has(> .person-badges) {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  .people-metrics { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 8px; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+  .people-metric { align-items: flex-start; gap: 3px; }
+  .people-metric-value { font-size: 18px; }
+  .people-metric-label, .people-metric-detail { font-size: 11px; text-align: left; overflow-wrap: break-word; }
+  .people-metrics-note { margin-inline: 4px; line-height: 1.5; }
+}
+
+/* Employee card */
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-head-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.photo-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.schedule-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.schedule-day {
+  min-width: 40px;
+  justify-content: center;
+}
+
+.schedule-times {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.schedule-times .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.org-node .avatar {
+  align-self: center;
+}
+
+.card-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+.card-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-fact dt {
+  font-size: 11px;
+}
+
+.card-fact dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* Two rows in one box (FactRows): the same space between them as between separate rows (the box's 4px gap and 10px more). */
+.card-fact-rows dd + dt {
+  margin-top: 10px;
+}
+
+.card-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.chip-sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.card-inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-subtitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* «Структура»: one indented list; the indent is narrower on phones. */
+
+.org-tree {
+  --indent: 18px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+
+.org-row {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding-left: calc(var(--depth) * var(--indent));
+  min-width: 0;
+}
+
+.org-toggle {
+  flex: none;
+  width: 32px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button.org-toggle:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+/* While a query narrows the tree it is all open and stays so (StructurePage). */
+.org-toggle:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.org-node {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.org-node:hover {
+  background: var(--surface-2);
+}
+
+.org-node.is-disabled .org-name {
+  color: var(--text);
+}
+
+/* Someone the query found: the name under the highlighter of .marker; the managers above stay plain. */
+.org-node.is-match .org-name {
+  background: linear-gradient(transparent 40%, var(--marker) 40%, var(--marker) 94%, transparent 94%);
+}
+
+.org-name {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.org-title {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .org-tree {
+    --indent: 36px;
+    padding: 12px 16px;
+  }
+}
+
+/* The fields of the invitation that name the person, in one box (a «Помощь» tour lights it): the form's own spacing. */
+.invite-who {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Tabs and the structure controls under the page header. */
+.people-structure-bar {
+  margin: 12px 0;
+}
+
+.page-head + .toolbar,
+.people-tabs-gap {
+  margin-bottom: 12px;
+}
+
+/*
+ * A phone (PHONE_QUERY), decision 30.10: the search and «Пригласить» in one row on both tabs, and the tabs below across the whole
+ * width, equal and of one height. The page's own classes outweigh styles.css, which comes later and gives every .search the whole
+ * row on a phone.
+ */
+@media (max-width: 900px) {
+  .main .overview-navigation { width: 100%; }
+  .people-head .page-head-title { display: none; }
+  .people-head .page-head-actions {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+  }
+
+  .people-head .page-head-actions .search {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .people-head .people-invite {
+    flex: none;
+    padding: 0 16px;
+  }
+
+  .people-tabs > .segmented {
+    flex: 1 1 100%;
+    margin-right: 0;
+  }
+
+  .people-tabs > .segmented button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 8px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .people-page-overview .people-tools { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (max-width: 395px) {
+  .main .overview-navigation .chip { font-size: 12px; padding-inline: 3px; }
+  .people-list .people-row { gap: 8px; padding-inline: 12px; }
+}
+
+/* «Написать» at the top of an employee card */
+.card-write {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.card-write .btn {
+  align-self: flex-start;
+}
+.people-contact-row { display: flex; align-items: center; }
+.people-contact-row > .people-row { flex: 1; min-width: 0; }
+.people-contact-row > .card-write { margin: 0; padding: 6px; }
+@media (max-width: 670px) {
+  .people-contact-row { align-items: stretch; flex-direction: column; }
+  .people-contact-row > .card-write { align-self: flex-end; }
+}

@@ -1,0 +1,239 @@
+/* Bell, feed and push settings. Tokens from styles.css. */
+
+.bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.bell:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.bell-count {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--ink);
+  box-shadow: 0 0 0 2px var(--graphite);
+  font: 600 11px/18px var(--font-mono);
+  text-align: center;
+}
+
+/* Phone bar: the bell sits on the right. Sidebar and drawer head: next to the brand. */
+.mobile-bar .bell {
+  margin-left: auto;
+}
+
+.sidebar-brand .bell {
+  margin-left: auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+/* Feed */
+
+.feed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.feed-empty {
+  margin: 24px 0;
+  color: var(--text-faint);
+  font-size: 14px;
+  text-align: center;
+}
+
+.feed-day {
+  margin-top: 14px;
+}
+
+.feed-day-title {
+  margin: 0 0 6px;
+  color: var(--text-faint);
+  font: 11px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feed-item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.feed-item:hover,
+.feed-item:focus-visible {
+  background: var(--surface-2);
+}
+
+.feed-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+}
+
+.feed-item.is-unread .feed-dot {
+  background: var(--signal);
+}
+
+.feed-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.feed-title {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.feed-item.is-unread .feed-title {
+  font-weight: 600;
+}
+
+.feed-body {
+  font-size: 13.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.feed-time {
+  padding-top: 2px;
+  color: var(--text-faint);
+  font: 11px var(--font-mono);
+}
+
+.feed-older {
+  display: block;
+  margin: 14px auto 4px;
+}
+
+/* Push settings */
+
+/* One task-opening region, with independent sibling read/decision buttons above its stretched hit area. */
+.feed-event{position:relative;border-radius:14px}.feed-event.is-unread{background:#fffbef}.feed-event:hover{background:#fff5d9}
+.feed-head-count{font:11px var(--font-mono);color:var(--text-faint);margin:4px 0 8px}.request-caption{color:var(--text-faint);font-size:11px}
+.panel-heading-with-caption{min-width:0}.panel-heading-with-caption>.feed-head-count{margin:6px 0 0}
+.feed-due-request .decision-hint{font-size:11px;color:var(--text-faint);margin-top:6px}
+.feed-event>.feed-item::after{content:"";position:absolute;inset:0;border-radius:inherit}.feed-event>.feed-item:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.feed-independent{position:relative;z-index:1}.feed-read{display:block;margin:0 12px 10px 32px;border:0;background:none;padding:6px 0;color:var(--text-faint);font:11px var(--font-text);text-decoration:underline;text-underline-offset:3px}
+.feed-due-request{margin:0 12px 12px 32px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px;font-size:12px}.feed-due-request p{margin:0 0 10px;overflow-wrap:anywhere;line-height:1.6}.feed-due-request .form-actions{gap:8px;margin-top:12px;flex-wrap:wrap}.feed-due-request .btn{min-height:44px;padding-inline:14px}
+.feed-due-dates{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--surface-2);border-radius:10px;padding:10px;margin-bottom:12px}
+.feed-due-dates>div{display:contents}.feed-due-dates small{grid-row:1;color:var(--text-faint);font-size:10px;line-height:1.5}.feed-due-dates strong{grid-row:2;font-size:12px;line-height:1.6;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.feed-due-dates>div:first-child small,.feed-due-dates>div:first-child strong{grid-column:1;text-align:right}.feed-due-dates>div:last-child small,.feed-due-dates>div:last-child strong{grid-column:3;text-align:left}
+.feed-due-dates .arrow{grid-column:2;grid-row:2;align-self:center;justify-self:center;font-size:22px;line-height:1;color:var(--text-faint)}
+@media(max-width:900px){.feed-due-request{padding:12px;margin-left:30px}.feed-due-dates{gap:4px 10px;padding:9px}.feed-due-dates strong{font-size:11px}.feed-due-request .btn{font-size:12px;padding-inline:12px}}
+@media(max-width:900px){.feed-due-request .form-actions.feed-decision-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.feed-due-request .feed-decision-actions>.btn{min-width:0}}
+
+.due-request-confirm .field-label {
+  font: 400 13px/1.5 var(--font-text);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.due-request-confirm .form-actions > .btn {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.prefs {
+  display: grid;
+  gap: 12px;
+  padding: 20px 24px;
+}
+
+/* The title and what it says, one box for a «Помощь» tour to light; it spaces its parts as the card spaces its own. */
+.prefs-head {
+  display: grid;
+  gap: 12px;
+}
+
+.prefs-hint {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.prefs-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prefs-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.prefs-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prefs-name {
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.prefs-sub {
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .prefs {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .prefs-row {
+    grid-template-columns: 1fr;
+  }
+}

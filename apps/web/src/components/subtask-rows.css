@@ -1,0 +1,90 @@
+/* «Подзадачи» of the new-task form (SubtaskRows.tsx). Colours and type come from the tokens in styles.css. */
+
+.subtask-block {
+  gap: 10px;
+}
+
+.subtask-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A card per subtask. No overflow rule: the list of the people picker drops out of it. */
+.subtask-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.subtask-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.subtask-row-title {
+  font: 500 11px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* 44 px to hit with a thumb; the negative margin keeps the head as low as a row of text. */
+.subtask-remove {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px -8px 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-faint);
+}
+
+.subtask-remove:hover {
+  background: var(--surface-2);
+  color: var(--danger);
+}
+
+/* The checklist of a subtask: the cross to remove an item is as big as the other buttons, a long item wraps,
+   and the field gives way to «Добавить» on a narrow card instead of pushing it out. */
+.subtask-row .checklist li > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.subtask-row .checklist .icon-button {
+  width: 44px;
+  height: 44px;
+}
+
+.subtask-row .inline-form .input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.subtask-row .inline-form .btn {
+  flex: none;
+}
+
+.subtask-add {
+  align-self: flex-start;
+}
+
+/* A phone: one column, the button as wide as the form. */
+@media (max-width: 520px) {
+  .subtask-add {
+    align-self: stretch;
+    justify-content: center;
+  }
+}

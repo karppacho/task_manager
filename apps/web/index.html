@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- resizes-content: on Android the keyboard shrinks 100dvh, so the chat composer stays above it. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#17181B" />
+    <title>Задачи · __PRODUCT_NAME__</title>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%product-mark.svg" />
+    <link rel="icon" type="image/png" sizes="16x16" href="%BASE_URL%icons/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%icons/favicon-32.png" />
+    <!-- Installed app (PWA). The web manifest link is added by vite-plugin-pwa at build time. -->
+    <meta name="application-name" content="__PRODUCT_NAME__" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="__PRODUCT_NAME__" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="%BASE_URL%browser-check.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="startup-status" class="startup-screen" role="status" data-product-name="__PRODUCT_NAME__">
+      <h1 id="startup-title">Загрузка __PRODUCT_NAME__</h1>
+      <p id="startup-message">Приложение загружается.</p>
+      <p id="startup-hint">Если загрузка не заканчивается, проверьте подключение к серверу и обновите страницу.</p>
+      <button id="startup-retry" type="button" hidden>Повторить</button>
+      <noscript><p>Для __PRODUCT_NAME__ нужен JavaScript. Включите его в настройках браузера и откройте эту же ссылку.</p></noscript>
+    </div>
+    <script src="%BASE_URL%browser-check.js"></script>
+    <script type="module" src="/src/bootstrap.ts"></script>
+  </body>
+</html>

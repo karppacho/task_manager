@@ -1,0 +1,317 @@
+/* Pulse and workload: the block in the employee card and the «Пульс» page. Tokens from styles.css. */
+
+/* One row: the switch, the arrows around the dates, the «?»; a long range wraps in its own box (the card is narrow). */
+.pulse-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.pulse-bar .segmented {
+  margin-right: 0;
+}
+
+.pulse-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pulse-arrow {
+  width: 40px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.pulse-arrow:disabled {
+  color: var(--text-faint);
+  opacity: 0.4;
+}
+
+.pulse-caption {
+  min-width: 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* The round «?» (.help-button of styles.css) at the end of the row: «Помощь» on how the numbers are counted. */
+.pulse-info {
+  flex: none;
+  margin-left: auto;
+}
+
+/* The load badge: the scale's three levels */
+
+.pulse-load {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pulse-load.is-free {
+  background: var(--tone-green-bg);
+  color: var(--tone-green-ink);
+}
+
+.pulse-load.is-busy {
+  background: var(--tone-sand-bg);
+  color: var(--tone-sand-ink);
+}
+
+.pulse-load.is-overloaded {
+  background: rgba(179, 38, 30, 0.14);
+  color: var(--danger);
+}
+
+/* The block */
+
+.pulse-load-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.pulse-group {
+  margin: 20px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pulse-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.pulse-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.pulse-label {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.pulse-number {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pulse-number.is-danger {
+  color: var(--danger);
+}
+
+.pulse-note {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+/* Charts: plain SVG, the colours from the tokens */
+
+/* What the bars of a chart are (the rules of the numbers are in «Помощь»). */
+.pulse-chart-legend {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--text-faint);
+}
+
+.pulse-chart {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 4px 0 12px;
+}
+
+.pulse-col {
+  fill: var(--underlay);
+}
+
+.pulse-col-strong {
+  fill: var(--graphite);
+}
+
+.pulse-value-label {
+  fill: var(--ink);
+  font-size: 10px;
+}
+
+.pulse-axis-label {
+  fill: var(--text-faint);
+  font-size: 9px;
+}
+
+/* The page */
+
+.pulse-empty {
+  margin: 0;
+  padding: 24px;
+  color: var(--text);
+}
+
+.pulse-table-card {
+  padding: 8px;
+}
+
+.pulse-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.pulse-table th,
+.pulse-table td {
+  padding: 10px 8px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+
+.pulse-table thead th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.pulse-table td {
+  white-space: nowrap;
+}
+
+.pulse-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.pulse-table tr.is-me {
+  background: rgba(255, 183, 0, 0.1);
+}
+
+.pulse-table td.is-danger {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.pulse-open {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pulse-open:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A phone: each person is a card, every figure a labelled line (no sideways scrolling) */
+
+@media (max-width: 900px) {
+  .pulse-table,
+  .pulse-table tbody,
+  .pulse-table tr,
+  .pulse-table th,
+  .pulse-table td {
+    display: block;
+  }
+
+  .pulse-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .pulse-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 10px;
+    padding: 10px 8px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pulse-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .pulse-table th,
+  .pulse-table td {
+    padding: 4px 0;
+    border-bottom: 0;
+  }
+
+  .pulse-table .pulse-person {
+    grid-column: 1 / -1;
+  }
+
+  .pulse-table td::before {
+    display: block;
+    content: attr(data-label);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-faint);
+  }
+
+  /* The load badge is the second line of the card, across both columns. */
+  .pulse-table td[data-label='Загрузка'] {
+    grid-column: 1 / -1;
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* The same row at 360 px with the «?» at its end: the switch, the arrows (32 px are still a fair target next to the
+     caption) and the dates are a little smaller, so «26–30 октября» stays on one line; a longer range wraps. */
+  .pulse-bar {
+    gap: 2px;
+  }
+
+  .pulse-bar .segmented button {
+    padding: 0 8px;
+  }
+
+  .pulse-step {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    min-width: 0;
+    gap: 0;
+  }
+
+  .pulse-arrow {
+    flex: none;
+    width: 32px;
+  }
+
+  .pulse-caption {
+    font-size: 12px;
+    text-align: center;
+  }
+}

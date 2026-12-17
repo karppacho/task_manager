@@ -1,0 +1,55 @@
+/* Fill the space left by the actual toolbar, notices and search results. The overview
+   stays mounted behind an employee page, where it must not change the page padding. */
+.main:has(> div:not([hidden]) > .team-tree-page .tree-canvas) { align-self: stretch; padding-bottom: 0; }
+.team-tree-page:not([data-layout="mobile"]) { max-width: none; }
+.team-tree-page:has(.tree-canvas),
+.team-tree-page .tree-panel:has(.tree-canvas),
+.team-tree-page .desktop-tree,
+.team-tree-page .tree-canvas {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+.team-tree-page .team-layout { flex: 1 0 auto; }
+/* On narrower screens the summary occupies its own row below the map. */
+.team-tree-page[data-layout="compact"] .team-layout { grid-template-rows: 1fr auto; }
+.team-tree-page .tree-panel:has(.tree-canvas) { align-self: stretch; }
+.team-tree-page .tree-canvas { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); overflow: hidden; }
+.tree-canvas-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.tree-canvas-top strong { display: block; font-size: 13px; font-weight: 500; color: var(--ink); }
+.tree-canvas-top div > span { display: block; margin-top: 4px; color: var(--text-faint); font-size: 10px; }
+.tree-canvas-top .chip { height: 34px; font-size: 11px; gap: 6px; }
+.tree-map-viewport { position: relative; flex: 1 0 auto; min-height: 340px; overflow: hidden; isolation: isolate; touch-action: none; user-select: none; cursor: grab; background: radial-gradient(#cdd1d8 .8px, transparent .8px) 0 0 / 20px 20px #f6f7f9; }
+.tree-map-viewport.is-dragging, .tree-map-viewport.is-dragging * { cursor: grabbing !important; }
+.tree-pan-layer { position: absolute; }
+.team-tree-page .tree-canvas .tree-stage { width: max-content; min-width: 0; padding: 18px 26px 36px; }
+.tree-map-roots { position: relative; z-index: 1; display: flex; gap: 52px; align-items: flex-start; width: max-content; }
+.team-tree-page .tree-canvas .desktop-branch-node { width: max-content; min-width: var(--tree-card-width); display: flex; flex-direction: column; align-items: center; }
+.team-tree-page .tree-canvas .desktop-descendants { display: flex; flex-direction: row; align-items: flex-start; gap: 28px; margin-top: 52px; }
+.team-tree-page .tree-canvas .person-card { flex: none; cursor: pointer; isolation: isolate; }
+@media (hover: hover) and (pointer: fine) {
+  .team-tree-page .tree-map-viewport:not(.is-dragging) .person-card:hover {
+    position: relative;
+    z-index: 2;
+    transform-origin: center;
+    scale: 2;
+    transition: box-shadow 120ms, scale 0s linear 500ms;
+  }
+}
+.tree-map-controls { position: absolute; left: 16px; bottom: 16px; z-index: 3; display: flex; align-items: center; gap: 2px; padding: 5px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); box-shadow: 0 3px 16px #0f111510; cursor: default; }
+.tree-map-controls button { height: 34px; min-width: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 12px; }
+.tree-map-controls button[data-tree-zoom-in], .tree-map-controls button[data-tree-zoom-out] { font-size: 22px; }
+.tree-map-controls button:hover { background: var(--surface-2); }
+.tree-map-controls button:disabled { opacity: .3; cursor: default; }
+.tree-map-controls output { width: 49px; text-align: center; color: var(--ink); font: 12px var(--font-mono); }
+.tree-control-divider { width: 1px; height: 20px; margin: 0 4px; background: var(--line); }
+.tree-map-hint { position: absolute; left: 18px; top: 14px; z-index: 2; padding: 4px 6px; border-radius: 6px; background: #f6f7f9dd; color: var(--text-faint); font-size: 10px; pointer-events: none; }
+.tree-minimap { position: absolute; right: 16px; bottom: 16px; z-index: 3; width: 180px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #ffffffed; box-shadow: 0 3px 16px #0f111508; cursor: crosshair; }
+.tree-minimap > span { display: block; padding: 8px 10px 0; font: 8px var(--font-mono); letter-spacing: .07em; color: var(--text-faint); }
+.tree-minimap svg { display: block; width: 180px; height: 106px; }
+.tree-mini-node { fill: #d9dde4; stroke: #bec5cf; stroke-width: .5; }
+.tree-mini-view { fill: #ffb70018; stroke: #d49b00; stroke-width: 1.2; pointer-events: none; }
+.tree-canvas-bottom { display: flex; justify-content: space-between; gap: 10px; padding: 10px 16px; color: var(--text-faint); font: 9px/1.5 var(--font-mono); }
+.team-tree-page .tree-canvas.is-expanded, .team-tree-page .tree-canvas:fullscreen { position: fixed; inset: 0; z-index: 1000; width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+.tree-canvas.is-expanded .tree-map-viewport, .tree-canvas:fullscreen .tree-map-viewport { flex: 1; min-height: 0; height: auto; }
+.tree-map-viewport:focus-visible { outline: 2px solid var(--signal); outline-offset: -3px; }

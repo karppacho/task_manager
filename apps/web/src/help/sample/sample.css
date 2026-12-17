@@ -1,0 +1,30 @@
+/*
+ * The made-up task card (SampleTask.tsx). It looks like the real card because it wears the real classes (styles.css, chat.css,
+ * attachments.css); only what the real card has no class for is here, and every rule starts with `.sample-` (sample.test.ts).
+ */
+
+/* «Верх карточки» is one lit place: the row of tags and the cross, and the title under it, as far apart as in the card itself. */
+.sample-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* «Статус» and what the card is in now, on one line. */
+.sample-status-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* «Перенос срока» under «Статус»: a block of its own in the real card, here part of the status block. */
+.sample-subhead {
+  margin-top: 10px;
+}
+
+/* A line that only looks like the message field: nothing in it takes the focus. */
+.sample-input {
+  color: var(--text-faint);
+  cursor: default;
+  user-select: none;
+}

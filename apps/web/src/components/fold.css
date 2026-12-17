@@ -1,0 +1,59 @@
+/* A folding block of a card (Fold.tsx): the heading row is one button, the arrow on the right turns when it opens. */
+.fold-head {
+  margin: 0;
+}
+
+.fold-toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fold-toggle:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.fold-chevron {
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-right: 2px solid var(--text-faint);
+  border-bottom: 2px solid var(--text-faint);
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.fold-toggle.is-open .fold-chevron {
+  transform: rotate(-135deg);
+}
+
+/* Under the title, the whole width: what the folded block has to say. */
+.fold-summary {
+  grid-column: 1 / -1;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* The body keeps the spacing the section gave its rows before. */
+.fold-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fold-body[hidden] {
+  display: none;
+}

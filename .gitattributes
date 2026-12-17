@@ -1,0 +1,10 @@
+# Deployment scripts are transferred from Windows to Ubuntu without conversion.
+deploy/*.sh text eol=lf
+
+# Drizzle hashes the new migration's bytes on both Windows and Linux.
+apps/server/drizzle/0029_task_visibility_scope.sql text eol=lf
+apps/server/drizzle/0030_manager_summaries.sql text eol=lf
+apps/server/drizzle/0031_daily_reports.sql text eol=lf
+apps/server/drizzle/0032_daily_report_task_redaction.sql text eol=lf
+apps/server/drizzle/0033_task_progress.sql text eol=lf
+apps/server/drizzle/0034_task_progress_mode_time.sql text eol=lf

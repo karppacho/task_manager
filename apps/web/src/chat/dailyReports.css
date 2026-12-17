@@ -1,0 +1,230 @@
+/* The list entry and the employee history also use these elements. */
+.daily-report-avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #694900;
+  background: #ffe8ac;
+}
+
+.daily-report-items { display: grid; gap: 5px; margin: 7px 0 4px; padding: 0; list-style: none; }
+.daily-report-items li { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; line-height: 1.4; }
+.daily-report-items li svg { flex: none; color: #705015; }
+.daily-report-items small, .daily-report-own-item small { display: block; }
+.daily-report-dot { flex: none; width: 6px; height: 6px; margin: 6px 5px 0 4px; border-radius: 50%; background: #9c7016; }
+.daily-report-items .link-button { text-align: left; }
+.daily-report-history-entry { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.daily-report-history-entry h3 { margin: 0; font-size: 15px; }
+
+/* Use the personal chat layout. The app shell already owns the viewport. */
+.report-view {
+  --text-faint: #666b75;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.report-view .chats-head { position: relative; z-index: 1; align-items: center; flex-wrap: nowrap; }
+.report-view .chats-title { flex-wrap: nowrap; }
+.report-view .daily-report-avatar, .report-view .chat-avatar { width: 32px; height: 32px; }
+.report-view.chat-page .chat { min-height: 0; }
+.report-view .chat-list { flex: 1 1 0; }
+.report-view .chat-row { flex-shrink: 0; }
+.report-view .chat-msg-body { text-wrap: pretty; }
+.report-view :focus-visible { outline: 2px solid #876100; outline-offset: 1px; }
+.report-view .chat-list:focus-visible { outline-offset: -3px; }
+.daily-report-load-error { padding: 10px 14px; }
+
+.daily-report-schedule summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.daily-report-schedule summary::-webkit-details-marker { display: none; }
+.daily-report-schedule[open] summary,
+.daily-report-schedule summary:hover { background: var(--surface-2); }
+.daily-report-schedule p {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: min(250px, calc(100% - 24px));
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 26px rgb(15 17 21 / 10%);
+}
+
+.report-view .daily-report-items { margin: 5px 0 0; gap: 6px; }
+.report-view .daily-report-items li { min-width: 0; font-size: 14px; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
+.report-view .daily-report-items li > span { min-width: 0; }
+.report-view .daily-report-items li svg { margin-top: 2px; color: var(--text); }
+.report-view .daily-report-dot { background: var(--text); margin-top: 7px; }
+.report-view .daily-report-items small { color: var(--text); font-size: 12px; }
+.report-view .daily-report-items .link-button {
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #adb0b8;
+  overflow-wrap: anywhere;
+}
+.report-view .daily-report-items .link-button:hover { text-decoration-color: var(--ink); }
+
+/* Reply and edit are single actions. The round icon is part of the button. */
+.report-view .chat-composer { padding-bottom: max(env(safe-area-inset-bottom), 8px); }
+.daily-report-reply { width: 100%; padding: 0; border: 0; background: transparent; text-align: left; color: var(--text); }
+.daily-report-reply .chat-input { display: flex; align-items: center; color: var(--text); }
+.daily-report-reply .chat-send, .daily-report-submit:disabled .chat-send {
+  background: var(--underlay);
+  box-shadow: none;
+  color: var(--text);
+}
+.daily-report-reply:hover .chat-send, .daily-report-reply:focus-visible .chat-send { color: var(--ink); background: var(--signal); }
+
+/* Keep an invalidated draft mounted but hidden while rechecking access to its tasks. */
+.report-view .chat-composer.editing:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: min(74%, 570px);
+}
+
+.daily-report-editor { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
+.daily-report-reply-head { display: flex; align-items: center; justify-content: space-between; flex: none; margin-left: 4px; gap: 6px; }
+.daily-report-quote { display: grid; border-inline-start: 2px solid #d59d23; padding: 1px 0 1px 8px; color: var(--ink); font-size: 13px; }
+.daily-report-quote span { color: var(--text); font-size: 12px; }
+.daily-report-icon-button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.daily-report-icon-button:hover:not(:disabled) { background: #fff2cc; color: #181510; }
+.daily-report-icon-button:disabled { opacity: .55; cursor: default; }
+
+.daily-report-editor-fields, .daily-report-checklist { min-width: 0; margin: 0; padding: 0; border: 0; }
+.daily-report-editor-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 64px;
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 6px;
+}
+.daily-report-checklist { flex-shrink: 0; width: 100%; }
+.daily-report-checklist legend { margin-bottom: 5px; padding: 0; font-size: 13px; font-weight: 650; }
+.daily-report-checkbox { display: flex; align-items: center; gap: 9px; min-height: 34px; font-size: 14px; cursor: pointer; }
+.daily-report-checkbox input { width: 17px; height: 17px; margin: 0; flex: none; accent-color: #e6a200; }
+.daily-report-help { margin: 5px 0 2px; color: var(--text); font-size: 12px; line-height: 1.4; }
+.daily-report-add-row, .daily-report-own-item {
+  display: grid;
+  align-items: end;
+  gap: 8px;
+  max-width: 950px;
+  overflow-wrap: anywhere;
+}
+.daily-report-add-row { grid-template-columns: minmax(0, 1fr) minmax(145px, .4fr) minmax(155px, .45fr) auto; }
+.daily-report-own-item { grid-template-columns: minmax(0, 1fr) minmax(145px, .4fr) auto; align-items: center; margin-bottom: 6px; }
+.daily-report-own-item > span, .daily-report-checkbox > span { min-width: 0; overflow-wrap: anywhere; }
+.daily-report-item-details { min-width: 0; }
+.daily-report-item-details summary { cursor: pointer; }
+.daily-report-item-details[open] .field { margin-top: 6px; }
+.daily-report-add-row .field, .daily-report-own-item .field { min-width: 0; margin: 0; }
+.daily-report-editor-fields .field-label { font-size: 12px; }
+.daily-report-editor-fields .input { min-width: 0; width: 100%; font-size: 14px; padding-inline: 12px; min-height: 40px; }
+.daily-report-send-row { justify-content: flex-end; flex: none; padding-top: 8px; border-top: 1px solid var(--line); }
+.daily-report-submit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.daily-report-submit:disabled { color: var(--text-faint); cursor: default; }
+.daily-report-submit:not(:disabled):hover .chat-send { background: #ffd066; }
+
+/* The desktop sidebar can leave less room than a tablet has. */
+@container (max-width: 740px) {
+  .daily-report-add-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto; }
+  .daily-report-add-row > label:first-child { grid-column: 1 / -1; }
+  .daily-report-own-item { grid-template-columns: minmax(0, 1fr) minmax(150px, .65fr) auto; }
+  .daily-report-schedule summary span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .daily-report-schedule summary { justify-content: center; }
+}
+
+@media (max-width: 640px) {
+  .report-view .chats-head { gap: 6px; }
+  .report-view .chats-title { gap: 7px; }
+  .report-view .chats-head-main { flex-basis: 0; }
+  .report-view .chats-title .daily-report-avatar { width: 26px; height: 26px; }
+  .report-view .chats-title .daily-report-avatar svg { width: 16px; }
+  .report-view .chat-composer { padding-inline: 9px; }
+  .report-view .chat-composer-row { gap: 5px; }
+  .daily-report-reply .chat-input { font-size: 14px; padding-inline: 12px; }
+  .daily-report-checkbox { min-height: 40px; line-height: 1.4; }
+  .daily-report-editor-fields .input { font-size: 16px; padding-inline: 7px; }
+  .daily-report-editor-fields { padding-inline: 4px; }
+  .daily-report-add-row { gap: 7px; }
+  .daily-report-own-item { gap: 6px; }
+  .report-view .chat-msg-actions { position: static; grid-column: 2; margin-top: 3px; opacity: 1; }
+  .report-view .chat-msg-head { padding-right: 0; }
+  .report-view .chat-action { min-height: 32px; }
+  .daily-report-quote span { font-size: 11.5px; }
+}
+
+@media (max-width: 430px) {
+  .daily-report-add-row, .daily-report-own-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .daily-report-add-row > label:nth-child(2), .daily-report-own-item > :first-child { grid-column: 1 / -1; }
+  .daily-report-editor-fields { padding-block: 6px; gap: 8px; }
+  .daily-report-checkbox { min-height: 36px; }
+}
+
+@media (max-width: 405px) {
+  .report-view .chats-title { font-size: 17px; }
+  .report-view .chats-head { gap: 3px; }
+}
+
+@media (max-width: 370px) {
+  .report-view .chats-title { font-size: 16px; }
+  .daily-report-reply .chat-input { font-size: 13px; padding: 8px 9px; }
+}
+
+@media (max-height: 510px) {
+  .report-view.chats-view { gap: 4px; }
+  .report-view .chat-composer.editing:not([hidden]) { max-height: 88%; }
+  .daily-report-quote strong { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report-view * { transition: none !important; }
+}

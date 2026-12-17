@@ -1,0 +1,76 @@
+/* Package35 only: existing sheet/dialog and all other administrative screens keep their styles. */
+.panel:has(> .panel-body > .ownership-sheet){width:min(640px,100vw)}
+.panel:has(> .panel-body > .ownership-sheet)>.panel-body{padding:0;gap:0;height:100%;min-height:100%}
+.panel:has(> .panel-body > .ownership-sheet)>.panel-body>.panel-head{padding:24px 24px 18px;flex:none;border-bottom:1px solid var(--line)}
+.panel:has(> .panel-body > .ownership-sheet)>.panel-body>.panel-head .panel-heading-with-caption{display:flex;flex-direction:column-reverse;gap:7px}
+.ownership-eyebrow{margin:0;font:12px/1.45 var(--font-text);color:var(--text-faint)}
+.ownership-sheet{display:flex;flex:1;flex-direction:column;min-height:0;color:var(--text)}
+.ownership-scroll{padding:22px 24px 24px;overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;scrollbar-width:thin}
+.ownership-scroll>section+section{margin-top:20px}
+.ownership-sheet p,.ownership-sheet h3{margin:0}
+.ownership-sheet strong{font-weight:500;color:var(--ink)}
+.ownership-sheet svg{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ownership-sheet .section-title{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:12px}
+.ownership-sheet .recipient-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.ownership-sheet .recipient-heading .section-title{margin:0}
+.ownership-sheet .text-button{background:none;border:0;padding:8px 0;color:var(--ink);font-size:13px;text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:3px}
+.ownership-sheet .transfer-pair{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:10px;padding:16px;border-radius:16px;background:var(--surface-2)}
+.ownership-sheet .pair-person{display:grid;gap:6px;min-width:0}
+.ownership-sheet .pair-person strong{font-size:15px;overflow-wrap:anywhere}
+.ownership-sheet .pair-label,.ownership-sheet .pair-status{font-size:12px;color:var(--text)}
+.ownership-sheet .pair-arrow{font-size:24px;color:var(--text)}
+.ownership-sheet .impact-list{padding-left:20px;margin:0;display:grid;gap:8px;color:var(--ink);font-size:14px}
+.ownership-sheet .trees{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ownership-sheet .tree-card{border:1px solid var(--line);border-radius:16px;padding:14px 12px 12px;min-width:0;max-height:440px;overflow:auto}
+.ownership-sheet .tree-card>h3{margin-bottom:12px;font-size:12px;font-weight:500;color:var(--text)}
+.ownership-sheet .tree-list,.ownership-sheet .tree-children{padding:0;margin:0;list-style:none}
+.ownership-sheet .tree-children{padding-left:17px;margin-left:11px;border-left:1px solid #d9dde3}
+.ownership-sheet .tree-node{position:relative;padding:4px 0}
+.ownership-sheet .tree-children>.tree-node:before{content:'';position:absolute;left:-18px;top:25px;width:16px;border-top:1px solid #d9dde3}
+.ownership-sheet .tree-person{display:flex;align-items:center;gap:7px;padding:7px;border-radius:10px;min-height:45px;background:var(--surface-2)}
+.ownership-sheet .tree-node.is-changed>.tree-person{background:#fff8df;box-shadow:inset 0 0 0 1px #f4d888}
+.ownership-sheet .tree-initials{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#e2e5ea;color:var(--ink);font-size:10px;font-weight:500}
+.ownership-sheet .is-owner>.tree-person .tree-initials{background:var(--signal)}
+.ownership-sheet .tree-name{color:var(--ink);font-size:12px;line-height:1.3;font-weight:500;overflow-wrap:anywhere}
+.ownership-sheet .tree-meta{font-size:10px;line-height:1.35;color:var(--text);margin-top:2px}
+.ownership-sheet .tree-legend{display:flex;align-items:flex-start;gap:7px;margin-top:10px;font-size:11px}
+.ownership-sheet .tree-legend>span{width:10px;height:10px;flex:none;margin-top:3px;background:#fff4cc;border:1px solid #f4d888;border-radius:3px}
+.ownership-sheet .links-note{margin-top:12px;font-size:12px;line-height:1.5}
+.ownership-notice{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;font-size:14px}
+.ownership-notice strong{color:inherit}
+.ownership-sheet .ownership-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:16px 24px 20px;border-top:1px solid var(--line);background:var(--surface)}
+.ownership-sheet .footer-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-left:auto}
+.ownership-sheet .footer-back{white-space:nowrap}
+.ownership-sheet .btn{height:auto;min-height:44px;padding:10px 20px;line-height:1.3;justify-content:center}
+.ownership-sheet .btn-danger{background:var(--danger);color:white;box-shadow:none}
+.ownership-sheet .btn-danger:hover:not(:disabled){background:#8f1d17}
+.ownership-sheet .section-lead{margin-bottom:16px}
+.ownership-sheet .search-field{margin-bottom:14px}
+.ownership-sheet .recipient-list{display:grid;gap:8px}
+.ownership-sheet .recipient-option{display:flex;align-items:center;gap:12px;border:1px solid transparent;border-radius:14px;padding:12px;background:var(--surface-2);cursor:pointer}
+.ownership-sheet .recipient-option.is-selected{border-color:var(--signal);background:#fffbea}
+.ownership-sheet .recipient-option>input{width:18px;height:18px;accent-color:var(--graphite);margin:0;flex:none}
+.ownership-sheet .recipient-option strong{font-size:14px}
+.ownership-sheet .recipient-option p{font-size:12px;margin-top:3px}
+.ownership-sheet .active-state{margin-left:auto;color:#136b5e;font-size:11px}
+.ownership-sheet .security-description{font-size:14px;margin-bottom:20px}
+.ownership-sheet .security-form{display:grid;gap:18px;margin-top:20px}
+.ownership-sheet .factor-switch{display:flex;gap:5px;padding:4px;border:1px solid var(--line);border-radius:999px;width:fit-content;max-width:100%}
+.ownership-sheet .factor-switch button{border:0;border-radius:999px;min-height:36px;padding:8px 14px;font-size:13px;line-height:1.2;background:none;color:var(--ink)}
+.ownership-sheet .factor-switch button.is-active{background:var(--graphite);color:#fff}
+.ownership-sheet .code-input{max-width:292px;min-height:54px;padding-left:22px;font:500 24px/1.2 var(--font-text);text-align:center;letter-spacing:.3em}
+.ownership-sheet .recovery-input{max-width:360px;font-size:18px;letter-spacing:.08em;text-transform:uppercase}
+.ownership-sheet .input[aria-invalid=true]{box-shadow:inset 0 0 0 1px var(--danger);background:#fff8f7}
+.ownership-sheet .security-note{display:flex;align-items:center;gap:7px;font-size:12px}
+.ownership-sheet .security-note svg{width:16px;height:16px}
+.ownership-sheet .success-mark{display:grid;place-items:center;height:52px;width:52px;background:#e5f2ef;color:#136b5e;border-radius:50%;margin-bottom:14px}
+.ownership-sheet .success-mark svg{width:28px;height:28px}
+.ownership-sheet .success-hero h3{font:300 21px/1.3 var(--font-display);letter-spacing:-.02em;margin-bottom:10px}
+.ownership-sheet .success-hero p{font-size:14px}
+.ownership-sheet .success-facts{display:grid;gap:12px;margin:20px 0;background:var(--surface-2);padding:16px;border-radius:16px}
+.ownership-sheet .success-facts>div{display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:14px}
+.ownership-sheet .success-facts dt{font-size:12px}.ownership-sheet .success-facts dd{margin:0;color:var(--ink)}
+@media(max-width:700px){
+ .panel:has(> .panel-body > .ownership-sheet){width:100vw;border-radius:0}.panel:has(> .panel-body > .ownership-sheet)>.panel-body>.panel-head{padding:18px 18px 15px}.panel:has(> .panel-body > .ownership-sheet)>.panel-body>.panel-head .panel-title{font-size:20px;line-height:1.3}
+ .ownership-scroll{padding:18px}.ownership-sheet .ownership-footer{padding:12px 18px max(14px,env(safe-area-inset-bottom));gap:8px}.ownership-sheet .btn{padding:11px 16px;font-size:14px}.ownership-sheet .footer-actions{flex:1}.ownership-sheet .footer-actions .btn-primary{flex:1}.ownership-sheet .trees{grid-template-columns:1fr;gap:10px}.ownership-sheet .tree-card{padding:12px;max-height:380px}.ownership-sheet .tree-name{font-size:13px}.ownership-sheet .tree-meta{font-size:11px}.ownership-sheet .tree-children{padding-left:19px;margin-left:12px}.ownership-sheet .tree-children>.tree-node:before{left:-20px;width:18px}.ownership-sheet .transfer-pair{padding:13px 12px;gap:7px;grid-template-columns:1fr 18px 1fr}.ownership-sheet .pair-person strong{font-size:14px}.ownership-sheet .pair-label,.ownership-sheet .pair-status{font-size:11px}.ownership-sheet .impact-list{padding-left:18px;font-size:13px;gap:7px}.ownership-sheet .security-form{gap:16px}.ownership-sheet .factor-switch{width:100%}.ownership-sheet .factor-switch button{flex:1;padding-inline:10px}.ownership-sheet .check-row{font-size:13px}.ownership-sheet .success-facts{padding:14px}.ownership-sheet .success-facts>div{grid-template-columns:92px 1fr;gap:10px}
+}

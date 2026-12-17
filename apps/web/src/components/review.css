@@ -1,0 +1,22 @@
+/* A21 additions only; the queue reuses the accepted list, search and task-card styles. */
+.sidebar-count.review-count { display: inline-flex; justify-content: center; align-items: center; min-width: 23px; height: 23px; border-radius: 999px; padding: 0; background: #dc2626; color: #fff; font-size: 11px; font-weight: 600; }
+.sidebar-count.review-count.is-zero { background: #ffffff20; color: #aaaeb7; }
+.review-page { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.review-toolbar { display: flex; align-items: center; gap: 16px; }
+.review-toolbar .search { flex: 0 1 420px; min-width: 0; }
+.review-toolbar .tasks-navigation-summary { flex: none; margin: 0; }
+@media (min-width: 901px) {
+  .review-toolbar .tasks-count-note > .card { left: auto; right: 0; }
+}
+.review-page .task-open { text-align: left; border: 0; padding: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; }
+.review-page .task-open:hover { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 3px; }
+.review-page .review-parent { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.review-page .review-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 44px 24px; }
+.review-empty h2 { font: 500 18px/1.5 var(--font-text); color: var(--ink); margin: 0; }
+.review-empty p { margin: 0; max-width: 440px; font-size: 13px; }
+@media (max-width: 900px) {
+  .review-page { gap: 10px; }
+  .review-toolbar { flex-direction: column; align-items: stretch; gap: 6px; }
+  .review-toolbar .search { flex: none; width: 100%; }
+  .review-toolbar .tasks-count-note > .card { max-width: 100%; }
+}

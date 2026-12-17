@@ -1,0 +1,41 @@
+**/node_modules
+**/dist
+.git
+.github
+**/.env
+**/.env.*
+!**/.env.example
+*.pdf
+# Local data that must never end up in an image: database dumps (password hashes, 2FA secrets),
+# uploaded files, logs with client addresses, agent worktrees.
+backups
+deploy/private
+apps/server/storage
+apps/server/logs
+.claude
+.serena
+
+# Local secrets, dumps, logs and QA evidence
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.dump
+*.backup
+*.bak
+*.sqlite*
+*.log
+*.tar.gz
+*.sql.gz
+*.zip
+*.har
+.npmrc
+.ssh/
+.aws/
+.tmp/
+__pycache__/
+/docs/audit/
+apps/web/public/brand/
+/logo.svg

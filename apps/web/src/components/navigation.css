@@ -1,0 +1,9 @@
+/* Approved navigation-v2 grouping; accepted task, card and timeline styles are kept intact. */
+.navigation-v2-menu .navigation-group-divider { margin: 15px 8px; }
+.overview-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
+.overview-navigation .chip { min-height: 40px; }
+.navigation-period-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+@media (max-width: 900px) {
+  .sidebar.is-open { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  .overview-navigation { gap: 6px; }
+}

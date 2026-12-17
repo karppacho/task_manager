@@ -1,0 +1,79 @@
+.team-summary-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.team-summary {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.team-summary .team-summary-trigger {
+  min-height: 32px;
+  white-space: nowrap;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.team-summary-panel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 16px;
+  width: min(312px, calc(100vw - 24px));
+  max-height: min(390px, 60dvh);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.team-summary-panel > .mono-label {
+  display: block;
+  color: var(--text);
+  margin: 0 0 6px;
+  font-size: 11px;
+}
+
+.team-summary-person {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 0;
+}
+
+.team-summary-person + .team-summary-person { border-top: 1px solid var(--line); }
+
+.team-summary-person > .person-badges {
+  display: inline-flex;
+  flex-direction: column;
+  justify-self: center;
+  gap: 4px;
+  align-items: center;
+}
+
+.team-summary-person > .person-link {
+  justify-self: start;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.team-summary-person > .avatar { display: inline-grid; justify-self: center; }
+
+@container list (max-width: 859px) {
+  .team-summary .team-summary-trigger { min-height: 40px; }
+}

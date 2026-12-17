@@ -1,0 +1,130 @@
+# Run from the repository root with:
+# docker compose --env-file deploy/private/stack.env -f deploy/compose.yml ...
+# The default profile starts only PostgreSQL and prepares owned storage volumes.
+# Start the serve profile only after restoring and checking the migrated data.
+name: task-manager
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "3"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set a new PostgreSQL administrator password}
+      TASKS_DB_PASSWORD: ${TASKS_DB_PASSWORD:?Set a new hexadecimal application database password}
+      POSTGRES_INITDB_ARGS: --data-checksums
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres-init.sql:/docker-entrypoint-initdb.d/10-tasks.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "tasks"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 30s
+    mem_limit: 1g
+    logging: *logging
+
+  storage-init:
+    image: node:24-slim
+    user: "0:0"
+    restart: "no"
+    command:
+      - node
+      - -e
+      - >-
+        const fs = require('node:fs');
+        for (const path of ['/data/files', '/data/logs']) {
+          fs.mkdirSync(path, { recursive: true });
+          fs.chownSync(path, 1000, 1000);
+        }
+    volumes:
+      - files:/data/files
+      - logs:/data/logs
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [CHOWN]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    logging: *logging
+
+  app:
+    profiles: [serve]
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: task-manager:${TASKS_IMAGE_TAG:-local}
+    restart: unless-stopped
+    init: true
+    env_file:
+      - ${TASKS_APP_ENV_FILE:-./private/app.env}
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3000"
+      DATABASE_URL: postgres://tasks:${TASKS_DB_PASSWORD:?Set a new hexadecimal application database password}@postgres:5432/tasks
+      PUBLIC_URL: https://${TASKS_DOMAIN:?Set the confirmed application domain without a scheme or path}
+      WEB_DIST: /app/apps/web/dist
+      FILE_STORAGE: local
+      FILE_STORAGE_DIR: /app/apps/server/storage
+    volumes:
+      - files:/app/apps/server/storage
+      - logs:/app/apps/server/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      storage-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          fetch('http://127.0.0.1:3000/api/health', {signal: AbortSignal.timeout(3000)})
+            .then(r => {if (!r.ok) process.exit(1)})
+            .catch(() => process.exit(1))
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1536m
+    stop_grace_period: 30s
+    logging: *logging
+
+  caddy:
+    profiles: [serve]
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      TASKS_DOMAIN: ${TASKS_DOMAIN:?Set the confirmed application domain without a scheme or path}
+    ports:
+      - "${TASKS_BIND_IP:?Set TASKS_BIND_IP in the private stack.env}:${TASKS_HTTP_PORT:-18080}:80"
+      - "${TASKS_BIND_IP:?Set TASKS_BIND_IP in the private stack.env}:${TASKS_HTTPS_PORT:-18443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+      - caddy_logs:/var/log/caddy
+    depends_on:
+      app:
+        condition: service_healthy
+    mem_limit: 256m
+    logging: *logging
+
+volumes:
+  pgdata:
+  files:
+  logs:
+  caddy_data:
+  caddy_config:
+  caddy_logs:
