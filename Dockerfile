@@ -10,6 +10,8 @@ RUN npm ci
 FROM deps AS build
 COPY . .
 RUN npm run build -w apps/web
+# Пустой том вложений наследует права каталога при первом подключении.
+RUN mkdir -p apps/server/storage
 
 FROM node:24-slim
 WORKDIR /app
